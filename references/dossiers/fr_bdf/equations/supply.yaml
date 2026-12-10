@@ -1,0 +1,183 @@
+# Converted from model_structure.yaml block: Supply.
+# Per-entry sector/source/reference are preserved verbatim.
+# Supply: WP1044 (1)-(7), p. 13-19; logarithms use lower-case names.
+sector: Supply
+q:
+  type: Identity
+  sector: Supply
+  source: wp1044
+  reference: section 3.1, p. 12; section 3.1.3, p. 20; WP736 section 4.3.3, p. 39-40
+  equation: |-
+    q_nm - q_nm_aerr = log(exp(y)-exp(q))
+i_market_star:
+  type: Behavioral
+  sector: Supply
+  source: wp1044
+  reference: eq (2), p. 14
+  equation: |-
+    i_market_star - i_market_star_aerr = supply_a0 + q - ces_sigma*log(rk_market) + log((delta_k+g_k)/(1+g_k))
+  coefficients:
+    ces_sigma: 0.4951  # T3.1.3, sigma row; calibrated in T3.1.5
+n_s_star_supply:
+  type: Behavioral
+  sector: Supply
+  source: reconstructed
+  reference: eq (3), p. 14 plus employers-SC wedge log(1+tau_sc_r) in total labor cost (Table 16)
+  equation: |-
+    n_s_star_supply - n_s_star_supply_aerr = supply_b0 + q - e_bar - ces_sigma*(w_total+log(1+tau_sc_r)-p_q-e_bar) + (ces_sigma-1)*h
+  coefficients:
+    supply_b0: -0.322  # T3.1.3, b0
+    ces_sigma: 0.4951  # T3.1.3, sigma row; calibrated in T3.1.5
+p_q_star:
+  type: Behavioral
+  sector: Nominal
+  source: reconstructed
+  reference: eq (4), p. 14 plus employers-SC wedge log(1+tau_sc_r) in total labor cost (Table 16)
+  equation: |-
+    p_q_star - p_q_star_aerr = va_c0 + ces_sigma/(1-ces_sigma)*log(1-ces_alpha) - 1/(1-ces_sigma)*log(1-ces_alpha**ces_sigma*(q_k_bar/ces_gamma)**(1-ces_sigma)) + w_total+log(1+tau_sc_r)-e_bar-h
+  coefficients:
+    va_c0: 1.64  # T3.3.2, c0
+    ces_sigma: 0.4951  # T3.1.3, sigma row; calibrated in T3.1.5
+    ces_alpha: 0.21  # T3.1.5, alpha column
+    ces_gamma: 0.2561  # section 3.1.2 base-year calibration; T3.1.5 rounds gamma to 0.26
+rk_market:
+  type: Identity
+  sector: Supply
+  source: wp1044
+  reference: eq (5), p. 14
+  equation: |-
+    rk_market - rk_market_aerr = (wacc+delta_k-pv_pi_q)*exp(p_ib-p_q)
+phi:
+  type: Behavioral
+  sector: Supply
+  source: wp1044
+  reference: eq (6), p. 17
+  equation: |-
+    phi - phi_aerr = prod_z1*phi(-1) + (1-prod_z1)*(prod_z2+prod_z6*d_08q3-prod_covid_phi*d_20q2_21q4) + prod_z3*(t1-prod_z1*t1(-1)) + prod_z4*(t2-prod_z1*t2(-1)) + prod_z5*(t3-prod_z1*t3(-1)) + prod_z7*d_covid_20q2 + prod_z8*(d_covid_20q1+d_covid_20q3)
+  coefficients:
+    prod_z1: 0.490  # T3.1.2, z1
+    prod_z2: -3.08  # T3.1.2, z2
+    prod_z6: -0.020  # T3.1.2, z6
+    prod_covid_phi: 0.043  # section 3.1.2 step 1, p. 17, calibrated COVID shift
+    prod_z3: 0.004  # T3.1.2, z3
+    prod_z4: -0.001  # T3.1.2, z4
+    prod_z5: -0.002  # T3.1.2, z5
+    prod_z7: 0.131  # T3.1.2, z7
+    prod_z8: -0.023  # T3.1.2, z8
+e_bar:
+  type: Behavioral
+  sector: Supply
+  source: wp1044
+  reference: eq (7), p. 19
+  equation: |-
+    e_bar - e_bar_aerr = eff_z1*e_bar(-1) + (1-eff_z1)*(eff_z2+eff_z3*d_08q3-eff_covid_level*d_20q2_21q4) + eff_z4*(t1-eff_z1*t1(-1)) + eff_z5*(t2-eff_z1*t2(-1)) + eff_z6*(t3-eff_z1*t3(-1)) + eff_z7*(log(tuc/tuc_avg)-eff_z1*log(tuc(-1)/tuc_avg)) + eff_z8*(d_covid_20q1+d_covid_20q3) + eff_z9*d_covid_20q2
+  coefficients:
+    eff_z1: 0.559  # T3.1.4, z1
+    eff_z2: -1.964  # T3.1.4, z2
+    eff_z3: -0.036  # T3.1.4, z3
+    eff_covid_level: 0.059  # eq (7), p. 19, calibrated COVID shift
+    eff_z4: 0.006  # T3.1.4, z4
+    eff_z5: -0.002  # T3.1.4, z5
+    eff_z6: -0.002  # T3.1.4, z6
+    eff_z7: 0.041  # T3.1.4, z7
+    eff_z8: -0.025  # T3.1.4, z8
+    eff_z9: 0.103  # T3.1.4, z9
+q_n:
+  type: Identity
+  sector: Supply
+  source: wp736
+  reference: WP736 eq (43), p. 39
+  equation: |-
+    q_n - q_n_aerr = log(ces_gamma) + ces_sigma/(ces_sigma-1)*log(ces_alpha*exp((ces_sigma-1)/ces_sigma*k) + (1-ces_alpha)*exp((ces_sigma-1)/ces_sigma*(e_bar+h_bar+log(pop_t)+log(psi_bar)+log(1-u_n))))
+  coefficients:
+    ces_gamma: 0.2561  # section 3.1.2 base-year calibration; T3.1.5 rounds gamma to 0.26
+    ces_sigma: 0.4951  # T3.1.3, sigma row; calibrated in T3.1.5
+    ces_alpha: 0.21  # T3.1.5, alpha column
+y_n:
+  type: Identity
+  sector: Supply
+  source: reconstructed
+  reference: WP736 section 4.3.3, p. 39-40 and WP1044 section 3.1.3, p. 20; log-sum proxy for omitted chained-price aggregation
+  equation: |-
+    y_n - y_n_aerr = log(exp(q_n)+exp(q_nm))
+y_bar:
+  type: Identity
+  sector: Demand
+  source: wp1044
+  reference: WP1044 Table 3.5.1 and eq (34), p. 41-42; long-run GDP in permanent income
+  equation: |-
+    y_bar - y_bar_aerr = y_n
+d_y_bar:
+  type: Identity
+  sector: Demand
+  source: wp1044
+  reference: WP1044 eq (111), p. 85; growth of long-run GDP
+  equation: |-
+    d_y_bar - d_y_bar_aerr = y_bar-y_bar(-1)
+k:
+  type: Identity
+  sector: Supply
+  source: wp736
+  reference: WP736 eq (32), p. 34
+  equation: |-
+    k - k_aerr = log((1-delta_k)*exp(k(-1))+exp(i_market))
+q_k:
+  type: Identity
+  sector: Supply
+  source: wp736
+  reference: WP736 eq (30), p. 33
+  equation: |-
+    q_k - q_k_aerr = ces_alpha*ces_gamma**((ces_sigma-1)/ces_sigma)*exp((q-k)/ces_sigma)
+  coefficients:
+    ces_alpha: 0.21  # T3.1.5, alpha column
+    ces_gamma: 0.2561  # section 3.1.2 base-year calibration; T3.1.5 rounds gamma to 0.26
+    ces_sigma: 0.4951  # T3.1.3, sigma row; calibrated in T3.1.5
+q_k_bar:
+  type: Identity
+  sector: Supply
+  source: wp736
+  reference: WP736 eq (127), p. 96
+  equation: |-
+    q_k_bar - q_k_bar_aerr = rho_ht*(q_k_bar(-1)+g_qk) + (1-rho_ht)*q_k
+  coefficients:
+    rho_ht: 0.95  # source: wp736; eq (127)-(128), p. 97
+d_e_bar:
+  type: Identity
+  sector: Supply
+  source: wp1044
+  reference: Table 3.3.1, p. 28
+  equation: |-
+    d_e_bar - d_e_bar_aerr = e_bar-e_bar(-1)
+y_gap:
+  type: Identity
+  sector: Supply
+  source: wp736
+  reference: WP736 section 4.3.3, p. 40
+  equation: |-
+    y_gap - y_gap_aerr = exp(y-y_n)-1
+q_gap:
+  type: Identity
+  sector: Supply
+  source: wp736
+  reference: WP736 section 4.3.3, p. 40
+  equation: |-
+    q_gap - q_gap_aerr = q-q_n
+u_gap_actual:
+  type: Identity
+  sector: Supply
+  source: wp1044
+  reference: Table 3.4.1, p. 33
+  equation: |-
+    u_gap_actual - u_gap_actual_aerr = u-u_n
+# moved from the exogenous-inputs block of model_structure.yaml
+e:
+  type: Identity
+  sector: Supply
+  source: wp1044
+  reference: eq (1), p. 13; section 3.1, p. 12; section 3.1.2, p. 15 (efficiency by production inversion)
+  equation: |-
+    q - q_aerr = log(ces_gamma) + ces_sigma/(ces_sigma-1)*log(ces_alpha*exp((ces_sigma-1)/ces_sigma*k) + (1-ces_alpha)*exp((ces_sigma-1)/ces_sigma*(e+h+n)))
+  coefficients:
+    ces_gamma: 0.2561  # section 3.1.2 base-year calibration; T3.1.5 rounds gamma to 0.26
+    ces_sigma: 0.4951  # T3.1.3, sigma row; calibrated in T3.1.5
+    ces_alpha: 0.21  # T3.1.5, alpha column

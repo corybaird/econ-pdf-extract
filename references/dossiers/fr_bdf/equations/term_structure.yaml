@@ -1,0 +1,233 @@
+# Converted from model_structure.yaml block: Term structure and household credit.
+# Per-entry sector/source/reference are preserved verbatim.
+# Term structure and household credit: WP1044 (56)-(67), p. 63-67.
+sector: Term structure and household credit
+i5:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (56), p. 63
+  equation: |-
+    i5 - i5_aerr = term_rho0_5*(1-term_rho1_5)+pv_i5+term_rho1_5*(i5(-1)-pv_i5(-1))
+  coefficients:
+    term_rho0_5: 0.0013  # T3.7.2, rho0,5
+    term_rho1_5: 0.70  # T3.7.2, rho1,5
+i10:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (56), p. 63
+  equation: |-
+    i10 - i10_aerr = term_rho0_10*(1-term_rho1_10)+pv_i10+term_rho1_10*(i10(-1)-pv_i10(-1))
+  coefficients:
+    term_rho0_10: 0.0018  # T3.7.2, rho0,10
+    term_rho1_10: 0.91  # T3.7.2, rho1,10
+pv_i5:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: eq (57), p. 63
+  equation: |-
+    pv_i5 - pv_i5_aerr = (1-term_wt5)*pv_i5_raw
+  coefficients:
+    term_wt5: 0.95  # eq (57), p. 63, five-year duration weight
+  mce:
+    group: null
+    equation: null
+pv_i10:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: eq (57), p. 63
+  equation: |-
+    pv_i10 - pv_i10_aerr = (1-term_wt10)*pv_i10_raw
+  coefficients:
+    term_wt10: 0.97  # eq (57), p. 63, ten-year duration weight
+  mce:
+    group: null
+    equation: null
+pv_i5_raw:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.7.3, p. 63
+  equation: |-
+    pv_i5_raw - pv_i5_raw_aerr = pv_i5_const+pv_i5_i*i+pv_i5_ibar*i_bar+pv_i5_yea*y_gap_ea+pv_i5_piea*pi_ea+pv_i5_pibarea*pi_bar_ea
+  coefficients:
+    pv_i5_const: 0.05  # T3.7.3, PV i5 / intercept
+    pv_i5_i: 3.68  # T3.7.3, PV i5 / i
+    pv_i5_ibar: 8.68  # T3.7.3, PV i5 / i_bar
+    pv_i5_yea: 0.84  # T3.7.3, PV i5 / EA output gap
+    pv_i5_piea: 1.18  # T3.7.3, PV i5 / EA inflation
+    pv_i5_pibarea: -1.18  # T3.7.3, PV i5 / EA inflation anchor
+  mce:
+    group: mcap
+    equation: |-
+      pv_i5_raw-pv_i5_raw_aerr = i+mce_beta_i5*pv_i5_raw(1)
+    coefficients:
+      mce_beta_i5: 0.95  # source: wp1044; eq (57), five-year duration
+pv_i10_raw:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.7.3, p. 63
+  equation: |-
+    pv_i10_raw - pv_i10_raw_aerr = pv_i10_const+pv_i10_i*i+pv_i10_ibar*i_bar+pv_i10_yea*y_gap_ea+pv_i10_piea*pi_ea+pv_i10_pibarea*pi_bar_ea
+  coefficients:
+    pv_i10_const: 0.11  # T3.7.3, PV i10 / intercept
+    pv_i10_i: 3.29  # T3.7.3, PV i10 / i
+    pv_i10_ibar: 12.92  # T3.7.3, PV i10 / i_bar
+    pv_i10_yea: 1.03  # T3.7.3, PV i10 / EA output gap
+    pv_i10_piea: 1.31  # T3.7.3, PV i10 / EA inflation
+    pv_i10_pibarea: -1.31  # T3.7.3, PV i10 / EA inflation anchor
+  mce:
+    group: mcap
+    equation: |-
+      pv_i10_raw-pv_i10_raw_aerr = i+mce_beta_i10*pv_i10_raw(1)
+    coefficients:
+      mce_beta_i10: 0.97  # source: wp1044; eq (57), ten-year duration
+d_h:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (58), p. 64
+  equation: |-
+    d_h - d_h_aerr = d_h(-1)+f_h
+f_h:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (59), p. 64
+  equation: |-
+    f_h - f_h_aerr = exp(m_h)-exp(r_h)
+m_h_star:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (60), p. 65
+  equation: |-
+    m_h_star - m_h_star_aerr = mort_a0+p_sh+i_h+mort_a1*dsr+mort_a2*(i_lh-pv_pi_q)
+  coefficients:
+    mort_a0: -2.68  # T3.7.5, alphaH0
+    mort_a1: -0.21  # T3.7.5, alphaH1
+    mort_a2: -137.09  # T3.7.5, alphaH2
+m_h:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (61), p. 66
+  equation: |-
+    m_h - m_h_aerr = m_h(-1)+mort_g0*(m_h_star(-1)-m_h(-1))+mort_g1*(m_h(-1)-m_h(-2))+mort_g2*(m_h(-2)-m_h(-3))+mort_g3*((i_lh-pv_pi_q)-(i_lh(-1)-pv_pi_q(-1)))+mort_g4*d_gfc+mort_b1*d_covid_20q1+mort_b2*d_covid_20q3+mort_b3*d_covid_20q4+mort_b4*d_covid_21q1+mort_b5*d_covid_21q2+mort_b6*d_covid_21q4
+  coefficients:
+    mort_g0: 0.67  # T3.7.5, gammaH0
+    mort_g1: 0.30  # T3.7.5, gammaH1
+    mort_g2: 0.29  # T3.7.5, gammaH2
+    mort_g3: -104.32  # T3.7.5, gammaH3
+    mort_g4: -0.24  # T3.7.5, gammaH4
+    mort_b1: -0.068  # T3.7.5, beta1
+    mort_b2: 0.91  # T3.7.5, beta2
+    mort_b3: 0.29  # T3.7.5, beta3
+    mort_b4: -0.87  # T3.7.5, beta4
+    mort_b5: 0.28  # T3.7.5, beta5
+    mort_b6: -0.14  # T3.7.5, beta6
+dsr:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (62), p. 66
+  equation: |-
+    dsr - dsr_aerr = (delta_debt+i_star_debt)*d_h(-1)/y_nom
+delta_debt:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: text with eq (62), p. 66
+  equation: |-
+    delta_debt - delta_debt_aerr = (1-nu(-1))*delta_debt(-1)**debt_alpha+nu(-1)*kappa(-1)
+  coefficients:
+    debt_alpha: 0.9936  # eq (62), p. 66, calibrated amortization exponent
+i_star_debt:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: text with eq (62), p. 66
+  equation: |-
+    i_star_debt - i_star_debt_aerr = (1-nu(-1))*i_star_debt(-1)+nu(-1)*i_lh(-1)
+nu:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: text with eq (62), p. 66
+  equation: |-
+    nu - nu_aerr = exp(m_h)/d_h
+kappa:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (63), p. 66
+  equation: |-
+    kappa - kappa_aerr = i_lh*(1+i_lh)**(-maturity)/(1-(1+i_lh)**(-maturity))
+r_h:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (64), p. 66
+  equation: |-
+    r_h - r_h_aerr = r_h(-1)+pi_bar+repay_b*(r_h_tilde(-1)-r_h(-1))
+  coefficients:
+    repay_b: 0.23  # T3.7.6, betaR
+r_h_tilde:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (65), p. 66
+  equation: |-
+    r_h_tilde - r_h_tilde_aerr = repay_alpha+log(delta_debt*d_h)
+  coefficients:
+    repay_alpha: 0.23  # T3.7.6, alphaCR
+tx_co:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (66), p. 67
+  equation: |-
+    tx_co - tx_co_aerr = other_g0+other_g1*((i-pi_q)-(i(-1)-pi_q(-1)))+other_g2*d_gfc+other_b1*d_covid_20q1+other_b2*d_covid_20q3+other_b3*d_covid_20q4+other_b4*d_covid_21q1+other_b5*d_covid_21q2+other_b6*d_covid_21q4
+  coefficients:
+    other_g0: 0.008  # T3.7.7, gammaO0
+    other_g1: -0.22  # T3.7.7, gammaO1
+    other_g2: -0.006  # T3.7.7, gammaO2
+    other_b1: -0.01  # T3.7.7, beta1
+    other_b2: 0.003  # T3.7.7, beta2
+    other_b3: -0.007  # T3.7.7, beta3
+    other_b4: -0.008  # T3.7.7, beta4
+    other_b5: -0.007  # T3.7.7, beta5
+    other_b6: 0.0007  # T3.7.7, beta6
+co:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: text after eq (66), p. 67
+  equation: |-
+    co - co_aerr = tx_co*y_h_nom
+c_h_total:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: text after eq (67), p. 67
+  equation: |-
+    c_h_total - c_h_total_aerr = tau_ch*exp(m_h)
+c_total:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (67), p. 67
+  equation: |-
+    c_total - c_total_aerr = c_h_total+co
+# Reconstructed for (40)-(43) by identifying household mortgage stock c_h with log housing debt d_h; WP1044 (67) defines the broader c_h_total separately.
+c_h:
+  type: Identity
+  sector: Financial
+  source: reconstructed
+  reference: reconstructed for eq (40)-(43), p. 49; cf. eq (67), p. 67
+  equation: |-
+    c_h - c_h_aerr = log(d_h)

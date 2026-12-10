@@ -1,0 +1,433 @@
+exogenous:
+  supply_a0:
+    sector: Supply
+    source: missing
+    reference: WP1044 eq (2) intercept not reported
+  i_market:
+    sector: Supply
+    source: wp736
+    reference: WP736 eq (32); bridge from business investment not printed
+  delta_k:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  g_k:
+    sector: Supply
+    source: wp1044
+    reference: eq (2)
+  g_qk:
+    sector: Supply
+    source: wp736
+    reference: eq (127)
+  g_n_s:
+    sector: Supply
+    source: wp736
+    reference: eq (127)
+  g_i_h:
+    sector: Demand
+    source: wp736
+    reference: eq (127)
+  g_q:
+    sector: Demand
+    source: wp736
+    reference: eq (127)
+  q_nm:
+    sector: Supply
+    source: wp1044
+    reference: section 3.1, p. 12; non-market output grows with long-run real GDP in simulations
+  q_nm_aerr:
+    sector: Supply
+    source: wp1044
+    reference: scenario add-factor on non-market aggregation, section 3.1.3, p. 20
+  h:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  h_bar:
+    sector: Supply
+    source: wp1044
+    reference: section 3.1.3
+  pop_t:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  psi_bar:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  u_n:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  nu_s:
+    sector: Supply
+    source: wp736
+    reference: eq (129), p. 96
+  y_growth_trend:
+    sector: Demand
+    source: wp1044
+    reference: Table 3.5.1
+  d_q_bar:
+    sector: Trade
+    source: wp1044
+    reference: eq (105)
+  pi_q_star_bar:
+    sector: Nominal
+    source: wp1044
+    reference: Table 3.3.1; HP trend
+  pi_c4:
+    sector: Nominal
+    source: wp1044
+    reference: eq (23)
+  pi_wh4:
+    sector: Nominal
+    source: wp1044
+    reference: eq (23)
+  d_e_bar4:
+    sector: Nominal
+    source: wp1044
+    reference: eq (23)
+  wm_real4:
+    sector: Nominal
+    source: wp1044
+    reference: eq (24)
+  k_h:
+    sector: Demand
+    source: wp1044
+    reference: eq (39)
+  delta_h:
+    sector: Demand
+    source: wp1044
+    reference: eq (39)
+  delta_b:
+    sector: Demand
+    source: wp1044
+    reference: eq (45)
+  tau_c:
+    sector: Nominal
+    source: wp1044
+    reference: section 3.6
+  p_trend:
+    sector: Nominal
+    source: wp1044
+    reference: Table 3.6.1
+  trend:
+    sector: Nominal
+    source: wp1044
+    reference: Tables 3.6.1-3.6.6
+  t08q3:
+    sector: Nominal
+    source: wp1044
+    reference: Table 3.6.4
+  t15q1:
+    sector: Nominal
+    source: wp1044
+    reference: Table 3.6.6
+  t1:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  t2:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  t3:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  tuc:
+    sector: Supply
+    source: wp1044
+    reference: eq (7)
+  tuc_avg:
+    sector: Supply
+    source: wp1044
+    reference: eq (7)
+  maturity:
+    sector: Financial
+    source: wp1044
+    reference: eq (63)
+  tau_ch:
+    sector: Financial
+    source: missing
+    reference: text after eq (67); constant value not reported
+  bf_y:
+    sector: Financial
+    source: wp1044
+    reference: eq (68)
+  bdc_bar:
+    sector: Financial
+    source: wp1044
+    reference: eq (69)
+  gos:
+    sector: Financial
+    source: wp1044
+    reference: eq (71)
+  g_trend:
+    sector: Financial
+    source: wp1044
+    reference: eq (71)
+  bh:
+    sector: Financial
+    source: wp1044
+    reference: eq (83)
+  bn:
+    sector: Financial
+    source: wp1044
+    reference: eq (81)
+  p_ea:
+    sector: Financial
+    source: wp1044
+    reference: eq (91); log EA price
+  p_foreign:
+    sector: Financial
+    source: wp1044
+    reference: eq (91); log foreign price
+  foreign_i_bar:
+    sector: Financial
+    source: missing
+    reference: WP1044 eq (95)-(96); foreign steady-state value not reported
+  foreign_pi_bar:
+    sector: Financial
+    source: missing
+    reference: WP1044 eq (97)-(98); foreign steady-state value not reported
+  pcx_f:
+    sector: Trade
+    source: wp1044
+    reference: eq (101)
+  pcm_f:
+    sector: Trade
+    source: wp1044
+    reference: eq (102)
+  p_oil_usd:
+    sector: Trade
+    source: wp1044
+    reference: eq (103)
+  p_gas:
+    sector: Nominal
+    source: wp1044
+    reference: Table 3.8.8
+  gamma_oil:
+    sector: Nominal
+    source: wp1044
+    reference: eq (115)
+  wd:
+    sector: Trade
+    source: wp1044
+    reference: Table 3.8.1; log world demand
+  omega_emerging:
+    sector: Trade
+    source: wp1044
+    reference: Table 3.8.1
+  ws:
+    sector: Trade
+    source: wp1044
+    reference: eq (108); filtered log world GDP
+  t_bar:
+    sector: Trade
+    source: wp1044
+    reference: eq (110)
+  m:
+    sector: Trade
+    source: missing
+    reference: WP1044 p. 82; chained total import volume formula omitted
+  tau_dh:
+    sector: PublicFinance
+    source: reconstructed
+    reference: WP1045 section 2.3.6; household direct-tax rate, synthetic
+  tau_df:
+    sector: PublicFinance
+    source: reconstructed
+    reference: WP1045 section 2.3.6; firm direct-tax rate, synthetic
+  tau_sc_e:
+    sector: PublicFinance
+    source: reconstructed
+    reference: WP1045 section 2.3.8; employees social-contribution rate, synthetic
+  tau_sc_r:
+    sector: PublicFinance
+    source: reconstructed
+    reference: WP1045 section 2.3.9; employers social-contribution rate, synthetic
+  n_g:
+    sector: PublicFinance
+    source: reconstructed
+    reference: WP1045 section 2.3.4; public employment, log
+  w_g:
+    sector: PublicFinance
+    source: reconstructed
+    reference: WP1045 section 2.3.2; public wage per worker, log
+  gov_sales_ratio:
+    sector: PublicFinance
+    source: wp736
+    reference: section 4.10; government sales ratio, synthetic
+  gov_replacement:
+    sector: PublicFinance
+    source: wp736
+    reference: section 4.10
+  gov_intermediate_ratio:
+    sector: PublicFinance
+    source: wp736
+    reference: section 4.10
+  gov_social_kind_ratio:
+    sector: PublicFinance
+    source: wp736
+    reference: section 4.10
+  gov_surplus_ratio:
+    sector: PublicFinance
+    source: wp736
+    reference: section 4.10
+  gov_other_prod_tax:
+    sector: PublicFinance
+    source: wp736
+    reference: section 4.10
+  gov_i_ratio:
+    sector: PublicFinance
+    source: wp736
+    reference: section 4.10
+  pi_hicp:
+    sector: Nominal
+    source: missing
+    reference: WP1044 section 3.6.4; MAPI equation omitted
+  pi_hicp_core:
+    sector: Nominal
+    source: missing
+    reference: WP1044 section 3.6.4; MAPI equation omitted
+  pi_hicp_energy:
+    sector: Nominal
+    source: missing
+    reference: WP1044 section 3.6.4; MAPI equation omitted
+  pi_hicp_food:
+    sector: Nominal
+    source: missing
+    reference: WP1044 section 3.6.4; MAPI equation omitted
+  p_cpi:
+    sector: Nominal
+    source: missing
+    reference: WP1044 section 3.6.4; CPI bridge coefficients omitted
+  d_q1:
+    sector: Nominal
+    source: wp1044
+    reference: eq (23)
+  d_q1_post1998:
+    sector: Nominal
+    source: wp1044
+    reference: eq (28)
+  d_gfc:
+    sector: Financial
+    source: wp1044
+    reference: eq (61)/(66)
+  d_08q3:
+    sector: Supply
+    source: wp1044
+    reference: Table 3.1.1
+  d_20q2_21q4:
+    sector: Supply
+    source: wp1044
+    reference: eq (6)-(7)
+  d_03q2:
+    sector: Nominal
+    source: wp1044
+    reference: eq (16)
+  d_10q4:
+    sector: Nominal
+    source: wp1044
+    reference: eq (16)
+  d_06q3:
+    sector: Nominal
+    source: wp1044
+    reference: eq (16)
+  d_08q1:
+    sector: Nominal
+    source: wp1044
+    reference: eq (16)/(53)
+  d_08q4:
+    sector: Nominal
+    source: wp1044
+    reference: eq (51)/(71)
+  d_09q2:
+    sector: Nominal
+    source: wp1044
+    reference: eq (51)/(68)
+  d_01q4:
+    sector: Financial
+    source: wp1044
+    reference: eq (68)
+  d_05q1:
+    sector: Financial
+    source: wp1044
+    reference: eq (68)
+  d_06q1:
+    sector: Financial
+    source: wp1044
+    reference: eq (69)
+  d_07q4:
+    sector: Financial
+    source: wp1044
+    reference: eq (69)
+  d_16q1:
+    sector: Financial
+    source: wp1044
+    reference: eq (69)/(71)
+  d_99q2:
+    sector: Financial
+    source: wp1044
+    reference: eq (70)
+  d_02q3:
+    sector: Financial
+    source: wp1044
+    reference: eq (71)
+  d_97q4:
+    sector: Financial
+    source: wp1044
+    reference: eq (75)
+  d_99q4:
+    sector: Financial
+    source: wp1044
+    reference: eq (75)
+  d_92q2:
+    sector: Financial
+    source: wp1044
+    reference: eq (75)
+  d_03q1:
+    sector: Financial
+    source: wp1044
+    reference: eq (75)
+  d_18q4:
+    sector: Financial
+    source: wp1044
+    reference: eq (75)
+  d_08q2:
+    sector: Financial
+    source: wp1044
+    reference: eq (85)
+  d_covid_20q1:
+    sector: Nominal
+    source: wp1044
+    reference: COVID dummy
+  d_covid_20q2:
+    sector: Nominal
+    source: wp1044
+    reference: COVID dummy
+  d_covid_20q3:
+    sector: Nominal
+    source: wp1044
+    reference: COVID dummy
+  d_covid_20q4:
+    sector: Nominal
+    source: wp1044
+    reference: COVID dummy
+  d_covid_21q1:
+    sector: Nominal
+    source: wp1044
+    reference: COVID dummy
+  d_covid_21q2:
+    sector: Nominal
+    source: wp1044
+    reference: COVID dummy
+  d_covid_21q3:
+    sector: Nominal
+    source: wp1044
+    reference: COVID dummy
+  d_covid_21q4:
+    sector: Nominal
+    source: wp1044
+    reference: COVID dummy

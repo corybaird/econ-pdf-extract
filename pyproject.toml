@@ -48,9 +48,10 @@ packages = ["src/econ_pdf_extract"]
 "references/dictionaries/greek_to_latex.py" = "econ_pdf_extract/_references/dictionaries/greek_to_latex.py"
 "references/dictionaries/macro_outcomes.py" = "econ_pdf_extract/_references/dictionaries/macro_outcomes.py"
 "references/dictionaries/math_fonts.py" = "econ_pdf_extract/_references/dictionaries/math_fonts.py"
+"references/dossiers" = "econ_pdf_extract/_references/dossiers"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/references/configs", "/references/dictionaries", "/README.md", "/LICENSE"]
+include = ["/src", "/references/configs", "/references/dictionaries", "/references/dossiers", "/README.md", "/LICENSE"]
 exclude = ["/references/configs/papers.yaml"]
 
 [dependency-groups]

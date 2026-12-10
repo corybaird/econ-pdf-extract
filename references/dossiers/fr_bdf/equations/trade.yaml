@@ -1,0 +1,221 @@
+# Converted from model_structure.yaml block: Trade volumes and prices.
+# Per-entry sector/source/reference are preserved verbatim.
+# Trade volumes and prices: WP1044 (104)-(118), p. 80-92.
+sector: Trade volumes and prices
+x_star:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (104), p. 80
+  equation: |-
+    x_star - x_star_aerr = exp_lr_b0+wd+exp_lr_b1*(p_x-log(pcx))+exp_lr_b2*omega_emerging
+  coefficients:
+    exp_lr_b0: 11.96  # T3.8.2, beta0
+    exp_lr_b1: -1.097  # T3.8.2, beta1
+    exp_lr_b2: -0.63  # T3.8.2, beta2
+x:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (105), p. 81
+  equation: |-
+    x - x_aerr = x(-1)+exp_b0*(wd-wd(-1))+(1-exp_b0)*d_q_bar+exp_b1*(x(-1)-x_star(-1))+exp_b2*d_covid_20q1+exp_b3*d_covid_20q2
+  coefficients:
+    exp_b0: 0.97  # T3.8.3, beta0
+    exp_b1: -0.14  # T3.8.3, beta1
+    exp_b2: -0.05  # T3.8.3, beta2
+    exp_b3: -0.10  # T3.8.3, beta3
+dmo:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: eq (106), p. 82
+  equation: |-
+    dmo - dmo_aerr = log(iad_mo_c*exp(c)+iad_mo_cg*exp(c_g)+iad_mo_ib*exp(i_b)+iad_mo_ig*exp(i_g)+iad_mo_ih*exp(i_h)+iad_mo_x*exp(x))
+  coefficients:
+    iad_mo_c: 0.193  # eq (106), consumption
+    iad_mo_cg: 0.106  # eq (106), government consumption
+    iad_mo_ib: 0.276  # eq (106), business investment
+    iad_mo_ig: 0.205  # eq (106), government investment
+    iad_mo_ih: 0.161  # eq (106), household investment
+    iad_mo_x: 0.337  # eq (106), exports
+dmnrj:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: eq (107), p. 82
+  equation: |-
+    dmnrj - dmnrj_aerr = log(iad_nrj_c*exp(c)+iad_nrj_cg*exp(c_g)+iad_nrj_ib*exp(i_b)+iad_nrj_ig*exp(i_g)+iad_nrj_ih*exp(i_h)+iad_nrj_x*exp(x))
+  coefficients:
+    iad_nrj_c: 0.027  # eq (107), consumption
+    iad_nrj_cg: 0.008  # eq (107), government consumption
+    iad_nrj_ib: 0.007  # eq (107), business investment
+    iad_nrj_ig: 0.009  # eq (107), government investment
+    iad_nrj_ih: 0.001  # eq (107), household investment
+    iad_nrj_x: 0.014  # eq (107), exports
+m_o_star:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (108), p. 82
+  equation: |-
+    m_o_star - m_o_star_aerr = imo_lr_b0+dmo+imo_lr_b1*(p_x-p_mo)+imo_lr_b2*(ws-q_n)
+  coefficients:
+    imo_lr_b0: 4.70  # T3.8.4, beta0
+    imo_lr_b1: 1.05  # T3.8.4, beta1
+    imo_lr_b2: 0.56  # T3.8.4, beta2
+m_o:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (109), p. 83
+  equation: |-
+    m_o - m_o_aerr = m_o(-1)+(dmo-dmo(-1))+imo_b1*(m_o(-1)-m_o_star(-1))
+  coefficients:
+    imo_b1: -0.12  # T3.8.5, beta1
+m_nrj_star:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (110), p. 84
+  equation: |-
+    m_nrj_star - m_nrj_star_aerr = dmnrj+imnrj_lr_b0*(p_mnrj-p_q)+imnrj_lr_b1+imnrj_lr_b2*t_bar
+  coefficients:
+    imnrj_lr_b0: -0.19  # T3.8.6, beta0
+    imnrj_lr_b1: 0.31  # T3.8.6, beta1
+    imnrj_lr_b2: -0.004  # T3.8.6, beta2
+m_nrj:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (111), p. 85
+  equation: |-
+    m_nrj - m_nrj_aerr = m_nrj(-1)+(1-imnrj_b0-imnrj_b1)*d_y_bar+imnrj_b0*(dmnrj-dmnrj(-1))+imnrj_b1*(m_nrj(-1)-m_nrj(-2))+imnrj_b2*(m_nrj(-1)-m_nrj_star(-1))+imnrj_b3*d_covid_20q3+imnrj_b4*d_covid_21q1
+  coefficients:
+    imnrj_b0: 1.26  # T3.8.7, beta0
+    imnrj_b1: -0.38  # T3.8.7, beta1
+    imnrj_b2: -0.11  # T3.8.7, beta2
+    imnrj_b3: -0.21  # T3.8.7, beta3
+    imnrj_b4: 0.13  # T3.8.7, beta4
+p_x_star:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (112), p. 87
+  equation: |-
+    p_x_star - p_x_star_aerr = (1-expp_lr_b2)*((1-expp_lr_b0)*p_q+expp_lr_b1*p_mo+(expp_lr_b0-expp_lr_b1)*p_mnrj)+expp_lr_b2*log(pcx)+expp_lr_b3
+  coefficients:
+    expp_lr_b2: 0.31  # T3.8.9, beta2
+    expp_lr_b0: 0.35  # T3.8.9, beta0 calibrated IAD weight
+    expp_lr_b1: 0.28  # T3.8.9, beta1
+    expp_lr_b3: -0.01  # T3.8.9, beta3
+pi_x:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (113), p. 88
+  equation: |-
+    pi_x - pi_x_aerr = (1-expp_b0-expp_b1)*pi_bar+expp_b0*pi_q_pac+expp_b1*pi_m+expp_b2*(p_x(-1)-p_x_star)+expp_b3*d_covid_20q2+expp_b4*d_covid_21q3
+  coefficients:
+    expp_b0: 0.52  # T3.8.10, beta0
+    expp_b1: 0.56  # T3.8.10, beta1
+    expp_b2: -0.07  # T3.8.10, beta2
+    expp_b3: -0.01  # T3.8.10, beta3
+    expp_b4: 0.01  # T3.8.10, beta4
+p_x:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: Table 3.8.8, p. 87
+  equation: |-
+    p_x - p_x_aerr = p_x(-1)+pi_x
+p_mo_star:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (114), p. 89
+  equation: |-
+    p_mo_star - p_mo_star_aerr = impmo_lr_b0*p_q+(1-impmo_lr_b0)*log(pcm)+impmo_lr_b1*omega_emerging+impmo_lr_b2
+  coefficients:
+    impmo_lr_b0: 0.60  # T3.8.11, beta0
+    impmo_lr_b1: -0.29  # T3.8.11, beta1
+    impmo_lr_b2: 0.028  # T3.8.11, beta2
+p_sei:
+  type: Identity
+  sector: Nominal
+  source: wp1044
+  reference: eq (115), p. 90
+  equation: |-
+    p_sei - p_sei_aerr = gamma_oil*p_oil+(1-gamma_oil)*energy_gas_conversion*p_gas
+  coefficients:
+    energy_gas_conversion: 1.7  # eq (115), p. 90, MWh-to-oil-equivalent conversion
+pi_sei:
+  type: Identity
+  sector: Nominal
+  source: wp1044
+  reference: Table 3.8.8, p. 87
+  equation: |-
+    pi_sei - pi_sei_aerr = p_sei-p_sei(-1)
+pi_mo:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (116), p. 90
+  equation: |-
+    pi_mo - pi_mo_aerr = (1-impmo_b0-impmo_b1-impmo_b2)*pi_bar+impmo_b0*(log(pcm)-log(pcm(-1)))+impmo_b1*pi_mo(-1)+impmo_b2*pi_sei(-1)+impmo_b3*(p_mo(-1)-p_mo_star)+impmo_b4*d_covid_20q2+impmo_b5*d_covid_20q3
+  coefficients:
+    impmo_b0: 0.25  # T3.8.12, beta0
+    impmo_b1: 0.31  # T3.8.12, beta1
+    impmo_b2: 0.01  # T3.8.12, beta2
+    impmo_b3: -0.07  # T3.8.12, beta3
+    impmo_b4: 0.02  # T3.8.12, beta4
+    impmo_b5: -0.01  # T3.8.12, beta5
+p_mo:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: Table 3.8.8, p. 87
+  equation: |-
+    p_mo - p_mo_aerr = p_mo(-1)+pi_mo
+p_mnrj_star:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (117), p. 91
+  equation: |-
+    p_mnrj_star - p_mnrj_star_aerr = (1-impnrj_lr_b0)*p_q+impnrj_lr_b0*p_sei+impnrj_lr_b1
+  coefficients:
+    impnrj_lr_b0: 0.90  # T3.8.13, beta0
+    impnrj_lr_b1: -3.19  # T3.8.13, beta1
+pi_mnrj:
+  type: Behavioral
+  sector: Trade
+  source: wp1044
+  reference: eq (118), p. 92
+  equation: |-
+    pi_mnrj - pi_mnrj_aerr = (1-impnrj_b0-impnrj_b1)*pi_bar+impnrj_b0*(p_oil-p_oil(-1))+impnrj_b1*(p_gas-p_gas(-1))+impnrj_b2*(p_mnrj(-1)-p_mnrj_star)
+  coefficients:
+    impnrj_b0: 0.48  # T3.8.14, beta0
+    impnrj_b1: 0.12  # T3.8.14, beta1
+    impnrj_b2: -0.39  # T3.8.14, beta2
+p_mnrj:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: Table 3.8.8, p. 87
+  equation: |-
+    p_mnrj - p_mnrj_aerr = p_mnrj(-1)+pi_mnrj
+p_m:
+  type: Identity
+  sector: Trade
+  source: wp736
+  reference: WP736 eq (87), p. 81
+  equation: |-
+    p_m - p_m_aerr = log((exp(p_mo+m_o)+exp(p_mnrj+m_nrj))/exp(m))
+pi_m:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: Table 3.8.8, p. 87
+  equation: |-
+    pi_m - pi_m_aerr = p_m-p_m(-1)

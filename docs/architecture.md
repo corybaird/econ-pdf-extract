@@ -29,6 +29,7 @@ One line per module, all under `src/econ_pdf_extract/`:
 | `ocr/cropper.py` | `RegionCropper` — pads display bboxes (excludes right-margin tags), renders PNG crops |
 | `targets/statistics.py` | `StatisticExtractor` — clean-sentence statistic extraction (coefficients, R-squared, p-values, ...) |
 | `targets/drafter.py` | `TargetDrafter` — MaRCo@BIS-style draft target YAML linking claims and statistics |
+| `dossiers/equation_specs.py` | Reviewed equation-dossier loading, validation, and model-order citation records |
 | `reporting/json_writer.py` | `JsonReportWriter` — full-provenance JSON with literature/duplicate filters |
 | `reporting/markdown.py` | `MarkdownReportWriter`, `BatchSummaryWriter` — auditable Markdown tables |
 | `pipeline/runner.py` | `ExtractionPipeline` — single-PDF end-to-end orchestration |

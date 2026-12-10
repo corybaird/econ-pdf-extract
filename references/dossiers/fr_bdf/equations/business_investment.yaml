@@ -1,0 +1,246 @@
+# Converted from model_structure.yaml block: Business investment and funding costs.
+# Per-entry sector/source/reference are preserved verbatim.
+# Business investment and funding costs: WP1044 (44)-(50), p. 50-55.
+sector: Business investment and funding costs
+i_b_star:
+  type: Behavioral
+  sector: Demand
+  source: wp1044
+  reference: eq (44), p. 50
+  equation: |-
+    i_b_star - i_b_star_aerr = binv_a0+q-ces_sigma*log(r_kb(-1))+binv_log_i_k
+  coefficients:
+    binv_a0: 0.085  # section 3.5.3, p. 50, alpha0
+    ces_sigma: 0.4951  # T3.1.3, sigma row; calibrated in T3.1.5
+    binv_log_i_k: -3.55  # section 3.5.3, p. 50, log I*/K*
+r_kb:
+  type: Identity
+  sector: Demand
+  source: wp1044
+  reference: eq (45), p. 50
+  equation: |-
+    r_kb - r_kb_aerr = (wacc+delta_b-pv_pi_q)*exp(p_ib-p_q)
+i_b:
+  type: Behavioral
+  sector: Demand
+  source: wp1044
+  reference: eq (46), p. 52
+  equation: |-
+    i_b - i_b_aerr = i_b(-1)+binv_b0*(i_b_star(-1)-i_b(-1))+binv_b1*(i_b(-1)-i_b(-2))+binv_b2*(i_b(-2)-i_b(-3))+pv_d_q_gap+pv_d_q_bar-ces_sigma*pv_d_r_kb_gap-ces_sigma*(pv_d_r_kb_bar+(1-binv_b1-binv_b2-binv_omega)*(r_kb_bar(-1)-r_kb_bar(-2)))+(1-binv_b1-binv_b2-binv_omega)*(q_bar(-1)-q_bar(-2))+binv_b3*((df-df(-1))-(df_bar-df_bar(-1)))+binv_b4*d_covid_20q1+binv_b5*d_covid_20q2+binv_b6*d_covid_20q3
+  coefficients:
+    binv_b0: 0.096  # T3.5.13, beta0
+    binv_b1: 0.33  # T3.5.13, beta1
+    binv_b2: 0.11  # T3.5.13, beta2
+    ces_sigma: 0.4951  # T3.1.3, sigma row; calibrated in T3.1.5
+    binv_omega: 0.53  # source: reconstructed; WP1044 section 3.5.3 prints only the trend-PV AR weight, reused as growth-neutrality share by analogy with WP736 section 4.6.3
+    binv_b3: 0.69  # T3.5.13, beta3
+    binv_b4: -0.03  # T3.5.13, beta4
+    binv_b5: 0.00  # T3.5.13, beta5
+    binv_b6: 0.11  # T3.5.13, beta6
+df:
+  type: Identity
+  sector: Demand
+  source: wp1044
+  reference: section 3.5.3, p. 52; final demand excluding business investment
+  equation: |-
+    df - df_aerr = log(exp(c)+exp(i_h)+exp(c_g)+exp(i_g)+exp(x))
+df_bar:
+  type: Identity
+  sector: Demand
+  source: wp736
+  reference: WP736 eq (127), p. 96
+  equation: |-
+    df_bar - df_bar_aerr = rho_ht*(df_bar(-1)+g_q)+(1-rho_ht)*df
+  coefficients:
+    rho_ht: 0.95  # source: wp736; eq (127)-(128), p. 97
+pv_pi_q:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.12, p. 51
+  equation: |-
+    pv_pi_q - pv_pi_q_aerr = pv_piq_const+pv_piq_y*y_gap_esat(-1)+pv_piq_i*(i(-1)-i_bar(-1))+pv_piq_pi*pi_q(-1)+pv_piq_pibar*pi_bar(-1)+pv_piq_yea*y_gap_ea(-1)+pv_piq_piea*(pi_ea(-1)-pi_bar_ea(-1))
+  coefficients:
+    pv_piq_const: 0.003  # T3.5.12, constant
+    pv_piq_y: 0.02  # T3.5.12, y_gap(-1)
+    pv_piq_i: -0.12  # T3.5.12, interest gap
+    pv_piq_pi: 0.042  # T3.5.12, pi_q(-1)
+    pv_piq_pibar: 0.44  # T3.5.12, pi_bar(-1)
+    pv_piq_yea: 0.018  # T3.5.12, EA output gap
+    pv_piq_piea: -0.001  # T3.5.12, EA inflation gap
+  mce:
+    group: mcwp
+    equation: |-
+      pv_pi_q-pv_pi_q_aerr = (1-mce_beta_pi_q)*pi_q_pac+mce_beta_pi_q*pv_pi_q(1)
+    coefficients:
+      mce_beta_pi_q: 0.994  # source: wp736; (135), unchanged inflation discount
+q_gap_target:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.14, p. 54
+  equation: |-
+    q_gap_target - q_gap_target_aerr = binv_aux_q_y*y_gap_esat+binv_aux_q_q*q_gap_target(-1)
+  coefficients:
+    binv_aux_q_y: 0.52  # T3.5.14, auxiliary / current y_gap
+    binv_aux_q_q: 0.56  # T3.5.14, auxiliary / VA gap(-1)
+r_kb_gap:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.15, p. 54
+  equation: |-
+    r_kb_gap - r_kb_gap_aerr = binv_aux_r_i*(i(-1)-i_bar(-1))+binv_aux_r_r*r_kb_gap(-1)
+  coefficients:
+    binv_aux_r_i: 2.28  # T3.5.15, auxiliary / interest gap
+    binv_aux_r_r: 0.80  # T3.5.15, auxiliary / user-cost gap(-1)
+pv_d_q_gap:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.14, p. 54
+  equation: |-
+    pv_d_q_gap - pv_d_q_gap_aerr = pv_binv_q_y*y_gap_esat(-1)+pv_binv_q_i*(i(-1)-i_bar(-1))+pv_binv_q_pi*(pi_q(-1)-pi_bar(-1))+pv_binv_q_yea*y_gap_ea(-1)+pv_binv_q_piea*(pi_ea(-1)-pi_bar_ea(-1))+pv_binv_q_q*q_gap_target(-1)
+  coefficients:
+    pv_binv_q_y: 0.021  # T3.5.14, policy / y_gap(-1)
+    pv_binv_q_i: -0.102  # T3.5.14, policy / interest gap
+    pv_binv_q_pi: 0.014  # T3.5.14, policy / inflation gap
+    pv_binv_q_yea: 0.027  # T3.5.14, policy / EA output gap
+    pv_binv_q_piea: -0.012  # T3.5.14, policy / EA inflation gap
+    pv_binv_q_q: -0.082  # T3.5.14, policy / VA gap(-1)
+  mce:
+    group: mcother
+    equation: |-
+      pv_d_q_gap-pv_d_q_gap_aerr = mce_binv_t0*(q_gap_target-q_gap_target(-1))+mce_binv_t1*(q_gap_target(1)-q_gap_target)+mce_binv_t2*(q_gap_target(2)-q_gap_target(1))+mce_binv_p1*pv_d_q_gap(1)+mce_binv_p2*pv_d_q_gap(2)+mce_binv_p3*pv_d_q_gap(3)
+    coefficients:
+      mce_binv_t0: 0.096  # source: reconstructed; WP736 (19)-(20), WP1044 T3.5.13
+      mce_binv_t1: -0.03022263552  # source: reconstructed; WP736 (19)-(20)
+      mce_binv_t2: -0.00993898752  # source: reconstructed; WP736 (19)-(20)
+      mce_binv_p1: 1.20932  # source: reconstructed; WP736 (19)-(20)
+      mce_binv_p2: -0.211288  # source: reconstructed; WP736 (19)-(20)
+      mce_binv_p3: -0.10353112  # source: reconstructed; WP736 (19)-(20)
+pv_d_r_kb_gap:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.15, p. 54
+  equation: |-
+    pv_d_r_kb_gap - pv_d_r_kb_gap_aerr = pv_binv_r_i1*(i(-1)-i_bar(-1))+pv_binv_r_i2*(i(-2)-i_bar(-2))+pv_binv_r_yea*y_gap_ea(-1)+pv_binv_r_piea*(pi_ea(-1)-pi_bar_ea(-1))+pv_binv_r_r*r_kb_gap(-1)
+  coefficients:
+    pv_binv_r_i1: 0.13  # T3.5.15, policy / interest gap(-1)
+    pv_binv_r_i2: -0.08  # T3.5.15, policy / interest gap(-2)
+    pv_binv_r_yea: 0.011  # T3.5.15, policy / EA output gap
+    pv_binv_r_piea: 0.025  # T3.5.15, policy / EA inflation gap
+    pv_binv_r_r: -0.060  # T3.5.15, policy / user-cost gap(-1)
+  mce:
+    group: mcother
+    equation: |-
+      pv_d_r_kb_gap-pv_d_r_kb_gap_aerr = mce_binv_t0*(r_kb_gap-r_kb_gap(-1))+mce_binv_t1*(r_kb_gap(1)-r_kb_gap)+mce_binv_t2*(r_kb_gap(2)-r_kb_gap(1))+mce_binv_p1*pv_d_r_kb_gap(1)+mce_binv_p2*pv_d_r_kb_gap(2)+mce_binv_p3*pv_d_r_kb_gap(3)
+pv_d_q_bar:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: section 3.5.3, p. 54
+  equation: |-
+    pv_d_q_bar - pv_d_q_bar_aerr = binv_trend_ar*(q_bar(-1)-q_bar(-2))
+  coefficients:
+    binv_trend_ar: 0.53  # section 3.5.3, p. 54, q_bar and r_kb_bar AR coefficient
+  mce:
+    group: mcother
+    equation: |-
+      pv_d_q_bar-pv_d_q_bar_aerr = mce_binv_t0*(q_bar-q_bar(-1))+mce_binv_t1*(q_bar(1)-q_bar)+mce_binv_t2*(q_bar(2)-q_bar(1))+mce_binv_p1*pv_d_q_bar(1)+mce_binv_p2*pv_d_q_bar(2)+mce_binv_p3*pv_d_q_bar(3)
+pv_d_r_kb_bar:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: section 3.5.3, p. 54
+  equation: |-
+    pv_d_r_kb_bar - pv_d_r_kb_bar_aerr = binv_trend_ar*(r_kb_bar(-1)-r_kb_bar(-2))
+  coefficients:
+    binv_trend_ar: 0.53  # section 3.5.3, p. 54, q_bar and r_kb_bar AR coefficient
+  mce:
+    group: mcother
+    equation: |-
+      pv_d_r_kb_bar-pv_d_r_kb_bar_aerr = mce_binv_t0*(r_kb_bar-r_kb_bar(-1))+mce_binv_t1*(r_kb_bar(1)-r_kb_bar)+mce_binv_t2*(r_kb_bar(2)-r_kb_bar(1))+mce_binv_p1*pv_d_r_kb_bar(1)+mce_binv_p2*pv_d_r_kb_bar(2)+mce_binv_p3*pv_d_r_kb_bar(3)
+q_bar:
+  type: Identity
+  sector: Demand
+  source: wp736
+  reference: WP736 eq (127), p. 96
+  equation: |-
+    q_bar - q_bar_aerr = rho_ht*(q_bar(-1)+g_q)+(1-rho_ht)*q
+  coefficients:
+    rho_ht: 0.95  # source: wp736; eq (127)-(128), p. 97
+r_kb_bar:
+  type: Identity
+  sector: Demand
+  source: wp736
+  reference: WP736 eq (127), p. 96
+  equation: |-
+    r_kb_bar - r_kb_bar_aerr = rho_ht*r_kb_bar(-1)+(1-rho_ht)*log(r_kb)
+  coefficients:
+    rho_ht: 0.95  # source: wp736; eq (127)-(128), p. 97
+wacc:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (47), p. 54
+  equation: |-
+    wacc - wacc_aerr = wacc_coe*i_coe+wacc_bl*i_lb+wacc_bbb*i_bbb
+  coefficients:
+    wacc_coe: 0.51  # eq (47), p. 54, equity weight
+    wacc_bl: 0.35  # eq (47), p. 54, bank-debt weight
+    wacc_bbb: 0.14  # eq (47), p. 54, bond-debt weight
+i_coe:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (48), p. 55
+  equation: |-
+    i_coe - i_coe_aerr = s_coe+i5
+i_lb:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (48), p. 55
+  equation: |-
+    i_lb - i_lb_aerr = s_bl+i5
+i_bbb:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (48), p. 55
+  equation: |-
+    i_bbb - i_bbb_aerr = s_bbb+i5
+s_coe:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (49), p. 55
+  equation: |-
+    s_coe - s_coe_aerr = (1-coe_k1)*coe_k0+coe_k1*s_coe(-1)
+  coefficients:
+    coe_k1: 0.93  # T3.5.16, COE kappa1
+    coe_k0: 0.016  # T3.5.16, COE kappa0
+s_bl:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (50), p. 55
+  equation: |-
+    s_bl - s_bl_aerr = bl_k0+bl_k1*leverage+bl_k2*(s_bl(-1)-bl_k0-bl_k1*leverage(-1))
+  coefficients:
+    bl_k0: -0.0003  # T3.5.16, BLR kappa0
+    bl_k1: 0.005  # T3.5.16, BLR kappa1
+    bl_k2: 0.81  # T3.5.16, BLR kappa2
+s_bbb:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (50), p. 55
+  equation: |-
+    s_bbb - s_bbb_aerr = bbb_k0+bbb_k1*leverage+bbb_k2*(s_bbb(-1)-bbb_k0-bbb_k1*leverage(-1))
+  coefficients:
+    bbb_k0: -0.0004  # T3.5.16, BBB kappa0
+    bbb_k1: 0.004  # T3.5.16, BBB kappa1
+    bbb_k2: 0.75  # T3.5.16, BBB kappa2

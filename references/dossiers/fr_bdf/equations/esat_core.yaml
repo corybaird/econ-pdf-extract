@@ -1,0 +1,87 @@
+# Converted from model_structure.yaml block: E-SAT core.
+# Per-entry sector/source/reference are preserved verbatim.
+# E-SAT core: WP1044 (8)-(15), p. 22.
+sector: E-SAT core
+y_gap_esat:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (8), p. 22
+  equation: |-
+    y_gap_esat - y_gap_esat_aerr = esat_lambda_q*y_gap_esat(-1) - esat_sigma_q*(i(-1)-pi_q(-1)-i_bar(-1)+pi_bar(-1)) + esat_delta_q*y_gap_ea
+  coefficients:
+    esat_lambda_q: 0.6014  # T3.2.1, lambda_q
+    esat_sigma_q: 0.2624  # T3.2.1, sigma_q
+    esat_delta_q: 0.1942  # T3.2.1, delta_q
+pi_q:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (9), p. 22
+  equation: |-
+    pi_q - pi_q_aerr = pi_bar + esat_lambda_pi*(pi_q(-1)-pi_bar(-1)) + esat_kappa_pi*y_gap_esat(-1)
+  coefficients:
+    esat_lambda_pi: 0.4018  # T3.2.1, lambda_pi
+    esat_kappa_pi: 0.0979  # T3.2.1, kappa_pi
+# WP1044 (10) uses pi_bar; WP736 (93) instead uses the euro-area anchor pi_bar_ea.
+i:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (10), p. 22
+  equation: |-
+    i - i_aerr = i_bar + esat_lambda_i*(i(-1)-i_bar(-1)) + (1-esat_lambda_i)*(esat_alpha_i*(pi_ea(-1)-pi_bar(-1))+esat_beta_i*y_gap_ea(-1))
+  coefficients:
+    esat_lambda_i: 0.8994  # T3.2.1, lambda_i
+    esat_alpha_i: 1.0411  # T3.2.1, alpha
+    esat_beta_i: 0.1263  # T3.2.1, beta
+y_gap_ea:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (11), p. 22
+  equation: |-
+    y_gap_ea - y_gap_ea_aerr = esat_lambda_q_ea*y_gap_ea(-1) - esat_sigma_q_ea*(i(-1)-pi_ea(-1)-i_bar(-1)+pi_bar_ea(-1))
+  coefficients:
+    esat_lambda_q_ea: 0.9283  # T3.2.1, lambda_q_ea
+    esat_sigma_q_ea: 0.5757  # T3.2.1, sigma_q_ea
+pi_ea:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (12), p. 22
+  equation: |-
+    pi_ea - pi_ea_aerr = pi_bar_ea + esat_lambda_pi_ea*(pi_ea(-1)-pi_bar_ea(-1)) + esat_kappa_pi_ea*y_gap_ea(-1)
+  coefficients:
+    esat_lambda_pi_ea: 0.3185  # T3.2.1, lambda_pi_ea
+    esat_kappa_pi_ea: 0.0507  # T3.2.1, kappa_pi_ea
+i_bar:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (13), p. 22
+  equation: |-
+    i_bar - i_bar_aerr = esat_i_bar + esat_lambda_i_bar*(i_bar(-1)-esat_i_bar)
+  coefficients:
+    esat_i_bar: 0.0077  # T3.2.1, ibar
+    esat_lambda_i_bar: 0.9850  # T3.2.1, lambda_i_bar; calibrated
+pi_bar:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (14), p. 22
+  equation: |-
+    pi_bar - pi_bar_aerr = esat_pi_bar + esat_lambda_pi_bar*(pi_bar(-1)-esat_pi_bar)
+  coefficients:
+    esat_pi_bar: 0.0050  # T3.2.1, pibar
+    esat_lambda_pi_bar: 0.9468  # T3.2.1, lambda_pi_bar
+pi_bar_ea:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (15), p. 22
+  equation: |-
+    pi_bar_ea - pi_bar_ea_aerr = esat_pi_bar + esat_lambda_pi_bar_ea*(pi_bar_ea(-1)-esat_pi_bar)
+  coefficients:
+    esat_pi_bar: 0.0050  # T3.2.1, pibar
+    esat_lambda_pi_bar_ea: 0.7649  # T3.2.1, lambda_pi_bar_ea

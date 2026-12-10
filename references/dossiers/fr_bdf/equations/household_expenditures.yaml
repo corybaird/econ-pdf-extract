@@ -1,0 +1,313 @@
+# Converted from model_structure.yaml block: Consumption and household investment.
+# Per-entry sector/source/reference are preserved verbatim.
+# Consumption and household investment: WP1044 (33)-(43), p. 42-49.
+sector: Consumption and household investment
+c_star:
+  type: Behavioral
+  sector: Demand
+  source: wp1044
+  reference: eq (33), p. 42
+  equation: |-
+    c_star - c_star_aerr = cons_a0+pv_y_h+cons_a1*(r_lh-(i_bar-pi_bar))
+  coefficients:
+    cons_a0: -0.15  # section 3.5.1, p. 43, alpha0
+    cons_a1: -1.15  # section 3.5.1, p. 43, alpha1
+pv_y_h:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: eq (34), p. 42
+  equation: |-
+    pv_y_h - pv_y_h_aerr = pv_y_h_gap+y_bar
+  mce:
+    group: mcother
+    equation: |-
+      pv_y_h-pv_y_h_aerr = (1-mce_beta_income)*y_h+mce_beta_income*exp(d_y_bar)*pv_y_h(1)
+    coefficients:
+      mce_beta_income: 0.95  # source: wp736; (136), permanent-income discount
+c:
+  type: Behavioral
+  sector: Demand
+  source: wp1044
+  reference: eq (35), p. 43
+  equation: |-
+    c - c_aerr = c(-1)+cons_b0*(c_star(-1)-c(-1))+cons_b1*(c(-1)-c(-2))+pv2_y_h_gap+cons_a1*(pv_r_lh-(pv_i_bar-pv_pi_bar))+cons_beta_pac*(y_bar(-1)-y_bar(-2))+cons_b2*((w_trans_real-w_trans_real(-1))-y_growth_trend)+cons_b3*((r_lh-r_lh(-1))-((i_bar-i_bar(-1))-(pi_bar-pi_bar(-1))))+cons_b4*d_covid_20q1+cons_b5*d_covid_20q2+cons_b6*d_covid_20q3+cons_b7*d_covid_20q4
+  coefficients:
+    cons_b0: 0.29  # T3.5.2, beta0
+    cons_b1: 0.17  # T3.5.2, beta1
+    cons_a1: -1.15  # section 3.5.1, p. 43, alpha1
+    cons_beta_pac: 0.83  # source: reconstructed; WP736 eq (61) restriction 1-beta1 with WP1044 T3.5.2 beta1
+    cons_b2: 0.32  # T3.5.2, beta2
+    cons_b3: -1.07  # T3.5.2, beta3
+    cons_b4: -0.055  # T3.5.2, beta4
+    cons_b5: -0.09  # T3.5.2, beta5
+    cons_b6: 0.14  # T3.5.2, beta6
+    cons_b7: -0.10  # T3.5.2, beta7
+pv_d_c_star:
+  type: Identity
+  sector: Expectations
+  source: wp736
+  reference: WP736 eq (140) and implementation note, p. 117; VBE placeholder equals the replaced consumption expression
+  equation: |-
+    pv_d_c_star - pv_d_c_star_aerr = pv2_y_h_gap+cons_a1*(pv_r_lh-(pv_i_bar-pv_pi_bar))
+  coefficients:
+    cons_a1: -1.15  # section 3.5.1, p. 43, alpha1
+y_h_gap:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: Table A.0.2, p. 124; link option link_y_h_gap (WP736 eq (136), p. 116 ties permanent income to realised y_h)
+  equation: |-
+    y_h_gap - y_h_gap_aerr = link_y_h_gap*(y_h-y_bar)+(1-link_y_h_gap)*(cons_aux_yh_const+cons_aux_yh_y*y_h_gap(-1)+cons_aux_yh_w*d_w_eff(-1)+cons_aux_yh_u*u_gap_cons(-1))
+  coefficients:
+    link_y_h_gap: 0.0
+    cons_aux_yh_const: -0.52  # TA.0.2, income gap / intercept
+    cons_aux_yh_y: 0.93  # TA.0.2, income gap / lagged income gap
+    cons_aux_yh_w: 0.22  # TA.0.2, income gap / wage growth
+    cons_aux_yh_u: -0.12  # TA.0.2, income gap / unemployment gap
+d_w_eff:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: Table A.0.2, p. 124
+  equation: |-
+    d_w_eff - d_w_eff_aerr = cons_aux_w_const+cons_aux_w_y*y_gap_esat(-1)+cons_aux_w_w*d_w_eff(-1)+cons_aux_w_u*u_gap_cons(-1)
+  coefficients:
+    cons_aux_w_const: 0.06  # TA.0.2, wage growth / intercept (1-0.94)
+    cons_aux_w_y: -0.96  # TA.0.2, wage growth / y_gap(-1)
+    cons_aux_w_w: 0.40  # TA.0.2, wage growth / wage growth(-1)
+    cons_aux_w_u: 0.0  # TA.0.2, wage growth / unemployment column blank
+u_gap_cons:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: Table A.0.2, p. 124; WP736 eq (47), p. 44 and Table 4.6.3, p. 57
+  equation: |-
+    u_gap_cons - u_gap_cons_aerr = cons_aux_u_y*(y_gap_esat-cons_aux_u_rho*y_gap_esat(-1))+cons_aux_u_rho*u_gap_cons(-1)
+  coefficients:
+    cons_aux_u_y: -0.18  # TA.0.2, unemployment gap / current y_gap
+    cons_aux_u_rho: 0.96  # TA.0.2, unemployment gap / lagged unemployment gap
+pv_y_h_gap:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.3, p. 45
+  equation: |-
+    pv_y_h_gap - pv_y_h_gap_aerr = pv_cons_const+pv_cons_y*y_gap_esat(-1)+pv_cons_i*(i(-1)-i_bar(-1))+pv_cons_pi*(pi_q(-1)-pi_bar(-1))+pv_cons_yea*y_gap_ea(-1)+pv_cons_piea*(pi_ea(-1)-pi_bar_ea(-1))+pv_cons_yh*y_h_gap(-1)+pv_cons_w*d_w_eff(-1)+pv_cons_u*u_gap_cons(-1)
+  coefficients:
+    pv_cons_const: -0.30  # T3.5.3, PV income gap / intercept
+    pv_cons_y: -0.03  # T3.5.3, PV income gap / y_gap(-1)
+    pv_cons_i: -0.05  # T3.5.3, PV income gap / interest gap
+    pv_cons_pi: 0.004  # T3.5.3, PV income gap / inflation gap
+    pv_cons_yea: 0.008  # T3.5.3, PV income gap / EA output gap
+    pv_cons_piea: -0.0004  # T3.5.3, PV income gap / EA inflation gap
+    pv_cons_yh: 0.42  # T3.5.3, PV income gap / income gap(-1)
+    pv_cons_w: 0.16  # T3.5.3, PV income gap / efficient wage growth(-1)
+    pv_cons_u: -0.20  # T3.5.3, PV income gap / unemployment gap(-1)
+  mce:
+    group: null
+    equation: null
+pv2_y_h_gap:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.3, p. 45
+  equation: |-
+    pv2_y_h_gap - pv2_y_h_gap_aerr = pv2_cons_const+pv2_cons_y*y_gap_esat(-1)+pv2_cons_i*(i(-1)-i_bar(-1))+pv2_cons_pi*(pi_q(-1)-pi_bar(-1))+pv2_cons_yea*y_gap_ea(-1)+pv2_cons_piea*(pi_ea(-1)-pi_bar_ea(-1))+pv2_cons_yh*y_h_gap(-1)+pv2_cons_w*d_w_eff(-1)+pv2_cons_u*u_gap_cons(-1)+pv2_cons_pv*pv_y_h_gap(-1)
+  coefficients:
+    pv2_cons_const: -0.094  # T3.5.3, PV2 / intercept
+    pv2_cons_y: -0.010  # T3.5.3, PV2 / y_gap(-1)
+    pv2_cons_i: -0.016  # T3.5.3, PV2 / interest gap
+    pv2_cons_pi: 0.001  # T3.5.3, PV2 / inflation gap
+    pv2_cons_yea: 0.002  # T3.5.3, PV2 / EA output gap
+    pv2_cons_piea: -0.001  # T3.5.3, PV2 / EA inflation gap
+    pv2_cons_yh: -0.16  # T3.5.3, PV2 / income gap(-1)
+    pv2_cons_w: 0.043  # T3.5.3, PV2 / efficient wage growth(-1)
+    pv2_cons_u: -0.062  # T3.5.3, PV2 / unemployment gap(-1)
+    pv2_cons_pv: -0.29  # T3.5.3, PV2 / lagged PV income gap
+  mce:
+    group: null
+    equation: null
+r_lh:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (A.1), p. 124
+  equation: |-
+    r_lh - r_lh_aerr = rlh_b0*r_lh(-1)+(1-rlh_b0)*(i_bar(-1)-pi_bar(-1)+rlh_b3)+rlh_b1*(i(-1)-i_bar(-1))+rlh_b2*(pi_bar(-1)-pi_q(-1))
+  coefficients:
+    rlh_b0: 0.904  # TA.0.3, beta0
+    rlh_b3: 0.004  # TA.0.3, beta3
+    rlh_b1: 0.043  # TA.0.3, beta1
+    rlh_b2: -0.028  # TA.0.3, beta2
+pv_r_lh:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.3, p. 45
+  equation: |-
+    pv_r_lh - pv_r_lh_aerr = pv_rlh_const+pv_rlh_y*y_gap_esat(-1)+pv_rlh_i*(i(-1)-i_bar(-1))+pv_rlh_pi*(pi_q(-1)-pi_bar(-1))+pv_rlh_yea*y_gap_ea(-1)+pv_rlh_piea*(pi_ea(-1)-pi_bar_ea(-1))+pv_rlh_ibar*(i_bar(-1)-esat_i_bar)+pv_rlh_pibar*(pi_bar(-1)-esat_pi_bar)+pv_rlh_r*r_lh(-1)
+  coefficients:
+    pv_rlh_const: 0.0003  # T3.5.3, PV real lending rate / intercept
+    pv_rlh_y: -0.0010  # T3.5.3, PV real lending rate / y_gap(-1)
+    pv_rlh_i: 0.0252  # T3.5.3, PV real lending rate / interest gap
+    pv_rlh_pi: -0.010  # T3.5.3, PV real lending rate / inflation gap
+    pv_rlh_yea: 0.0004  # T3.5.3, PV real lending rate / EA output gap
+    pv_rlh_piea: 0.002  # T3.5.3, PV real lending rate / EA inflation gap
+    pv_rlh_ibar: 0.0612  # T3.5.3, PV real lending rate / i_bar gap
+    esat_i_bar: 0.0077  # T3.2.1, ibar
+    pv_rlh_pibar: -0.0506  # T3.5.3, PV real lending rate / pi_bar gap
+    esat_pi_bar: 0.0050  # T3.2.1, pibar
+    pv_rlh_r: -0.06  # T3.5.3, PV real lending rate / r_lh(-1)
+  mce:
+    group: null
+    equation: null
+pv_i_bar:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.4, p. 44
+  equation: |-
+    pv_i_bar - pv_i_bar_aerr = pv_ibar*(i_bar(-1)-esat_i_bar)
+  coefficients:
+    pv_ibar: -0.022  # T3.5.4, PV Delta i_bar / i_bar gap
+    esat_i_bar: 0.0077  # T3.2.1, ibar
+  mce:
+    group: null
+    equation: null
+pv_pi_bar:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.4, p. 44
+  equation: |-
+    pv_pi_bar - pv_pi_bar_aerr = pv_pibar*(pi_bar(-1)-esat_pi_bar)
+  coefficients:
+    pv_pibar: -0.038  # T3.5.4, PV Delta pi_bar / pi_bar gap
+    esat_pi_bar: 0.0050  # T3.2.1, pibar
+  mce:
+    group: null
+    equation: null
+w_trans_real:
+  type: Identity
+  sector: Demand
+  source: wp1044
+  reference: eq (35), p. 43
+  equation: |-
+    w_trans_real - w_trans_real_aerr = log(w_h+tg_h)-p_c_vat
+i_h_star:
+  type: Behavioral
+  sector: Demand
+  source: wp1044
+  reference: eq (36), p. 45
+  equation: |-
+    i_h_star - i_h_star_aerr = hinv_g0+pv_y_h+hinv_g1*(p_ih-p_c)+hinv_g2*(p_sh-p_c)+hinv_g3*(i_lh-pv_pi_q+hinv_delta-(i_bar-pi_bar))
+  coefficients:
+    hinv_g0: -4.11  # T3.5.6, gamma0
+    hinv_g1: -1.43  # T3.5.6, gamma1
+    hinv_g2: 0.38  # T3.5.6, gamma2
+    hinv_g3: -11.6  # T3.5.6, gamma3
+    hinv_delta: 0.0045  # section 3.5.2, p. 45; 0.018 annual / 4
+i_h:
+  type: Behavioral
+  sector: Demand
+  source: wp1044
+  reference: eq (37), p. 47
+  equation: |-
+    i_h - i_h_aerr = i_h(-1)+hinv_b0*(i_h_star(-1)-i_h(-1))+hinv_b1*(i_h(-1)-i_h(-2))+pv_d_i_h_gap-pv_d_i_h_bar+(1-hinv_b1-hinv_omega)*(i_h_bar-i_h_bar(-1))+hinv_b2*((y-y(-1))-y_growth_trend)+hinv_b3*((p_sh(-1)-p_ih(-1))-(p_sh(-5)-p_ih(-5)))+hinv_b4*d_covid_20q1+hinv_b5*d_covid_20q2+hinv_b6*d_covid_20q3+hinv_b7*d_covid_21q2
+  coefficients:
+    hinv_b0: 0.12  # T3.5.7, beta0 (table overrides rounded prose)
+    hinv_b1: 0.18  # T3.5.7, beta1 (table overrides rounded prose)
+    hinv_omega: 0.36  # source: wp736; T4.6.15, omega (unchanged growth-neutrality share)
+    hinv_b2: 0.50  # T3.5.7, beta2
+    hinv_b3: 0.05  # T3.5.7, beta3
+    hinv_b4: -0.05  # T3.5.7, beta4
+    hinv_b5: -0.16  # T3.5.7, beta5
+    hinv_b6: 0.26  # T3.5.7, beta6
+    hinv_b7: 0.05  # T3.5.7, beta7
+pv_d_i_h_gap:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.5.8, p. 48
+  equation: |-
+    pv_d_i_h_gap - pv_d_i_h_gap_aerr = pv_hinv_y*y_gap_esat(-1)+pv_hinv_i*(i(-1)-i_bar(-1))+pv_hinv_pi*(pi_q(-1)-pi_bar(-1))+pv_hinv_yea*y_gap_ea(-1)+pv_hinv_piea*(pi_ea(-1)-pi_bar_ea(-1))+pv_hinv_gap*(i_h_star(-1)-i_h_bar(-1))
+  coefficients:
+    pv_hinv_y: 0.0075  # T3.5.8, policy / y_gap(-1)
+    pv_hinv_i: -0.1945  # T3.5.8, policy / interest gap
+    pv_hinv_pi: 0.0073  # T3.5.8, policy / inflation gap
+    pv_hinv_yea: -0.0076  # T3.5.8, policy / EA output gap
+    pv_hinv_piea: -0.0263  # T3.5.8, policy / EA inflation gap
+    pv_hinv_gap: -0.0710  # T3.5.8, policy / investment-target gap(-1)
+  mce:
+    group: mcother
+    equation: |-
+      pv_d_i_h_gap-pv_d_i_h_gap_aerr = mce_hinv_t0*((i_h_star-i_h_bar)-(i_h_star(-1)-i_h_bar(-1)))+mce_hinv_t1*((i_h_star(1)-i_h_bar(1))-(i_h_star-i_h_bar))+mce_hinv_p1*pv_d_i_h_gap(1)+mce_hinv_p2*pv_d_i_h_gap(2)
+    coefficients:
+      mce_hinv_t0: 0.12  # source: reconstructed; WP736 (19)-(20), WP1044 T3.5.7
+      mce_hinv_t1: -0.02074464  # source: reconstructed; WP736 (19)-(20)
+      mce_hinv_p1: 1.0388  # source: reconstructed; WP736 (19)-(20)
+      mce_hinv_p2: -0.172872  # source: reconstructed; WP736 (19)-(20)
+pv_d_i_h_bar:
+  type: Identity
+  sector: Expectations
+  source: wp736
+  reference: WP736 section 4.6.3, p. 67
+  equation: |-
+    pv_d_i_h_bar - pv_d_i_h_bar_aerr = hinv_pv_trend*(i_h_bar(-1)-i_h_bar(-2))
+  coefficients:
+    hinv_pv_trend: 0.25  # source: wp736; section 4.6.3, p. 67, trend-policy AR weight
+  mce:
+    group: mcother
+    equation: |-
+      pv_d_i_h_bar-pv_d_i_h_bar_aerr = mce_hinv_t0*(i_h_bar-i_h_bar(-1))+mce_hinv_t1*(i_h_bar(1)-i_h_bar)+mce_hinv_p1*pv_d_i_h_bar(1)+mce_hinv_p2*pv_d_i_h_bar(2)
+i_h_bar:
+  type: Identity
+  sector: Demand
+  source: wp736
+  reference: WP736 eq (127), p. 96
+  equation: |-
+    i_h_bar - i_h_bar_aerr = rho_ht*(i_h_bar(-1)+g_i_h)+(1-rho_ht)*i_h_star
+  coefficients:
+    rho_ht: 0.95  # source: wp736; eq (127)-(128), p. 97
+i_lh:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (38), p. 48
+  equation: |-
+    i_lh - i_lh_aerr = i_lh(-1)+hlr_a1*(i_lh(-1)-i10(-1)-hlr_a0)+hlr_a2*(i10-i10(-1))+hlr_a3*(i10(-1)-i10(-2))+hlr_a4*(i_lh(-1)-i_lh(-2))+hlr_a5*(i10(-2)-i10(-3))
+  coefficients:
+    hlr_a1: -0.04  # T3.5.9, alpha1
+    hlr_a0: 0.001  # T3.5.9, alpha0
+    hlr_a2: 0.077  # T3.5.9, alpha2
+    hlr_a3: 0.25  # T3.5.9, alpha3
+    hlr_a4: 0.67  # T3.5.9, alpha4
+    hlr_a5: -0.19  # T3.5.9, alpha5
+p_sh_star:
+  type: Behavioral
+  sector: Demand
+  source: wp1044
+  reference: eq (39), p. 49
+  equation: |-
+    p_sh_star - p_sh_star_aerr = hp_ap0+log(exp(pv_y_h)/k_h)+hp_ap1*(i_lh+delta_h-pv_pi_q)
+  coefficients:
+    hp_ap0: 7.31  # T3.5.10, alphaP0
+    hp_ap1: -16.95  # T3.5.10, alphaP1
+p_sh:
+  type: Behavioral
+  sector: Demand
+  source: wp1044
+  reference: eq (40)-(43), p. 49
+  equation: |-
+    p_sh - p_sh_aerr = p_sh(-1)+(1-hp_gp1)*(p_sh_star(-1)-p_sh(-1))+hp_gp1*(p_sh(-1)-p_sh(-2))+hp_gp2*((i_lh(-1)+delta_h(-1)-pv_pi_q(-1))-(i_lh(-2)+delta_h(-2)-pv_pi_q(-2)))+hp_gp3*(c_h-c_h(-1))+hp_b1*d_covid_20q1+hp_b2*d_covid_20q2+hp_b3*d_covid_20q4+hp_b4*d_covid_21q1+hp_b5*d_covid_21q2+hp_b6*d_covid_21q4
+  coefficients:
+    hp_gp1: 0.79  # T3.5.10, gammaP1
+    hp_gp2: -2.05  # T3.5.10, gammaP2
+    hp_gp3: 0.017  # T3.5.10, gammaP3
+    hp_b1: 0.008  # T3.5.10, betaP1
+    hp_b2: 0.007  # T3.5.10, betaP2
+    hp_b3: 0.011  # T3.5.10, betaP3
+    hp_b4: -0.005  # T3.5.10, betaP4
+    hp_b5: 0.01  # T3.5.10, betaP5
+    hp_b6: 0.005  # T3.5.10, betaP6

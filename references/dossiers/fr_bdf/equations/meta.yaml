@@ -1,0 +1,102 @@
+# FR-BDF metadata the per-sector equation files cannot derive (shared/spec.py):
+# coefficients no equation references, and the documentation sections of the
+# old expectations.yaml. Coefficient order is sorted by name and the
+# z-variable / group-member order follows order.yaml, as for FRB/US.
+mode: vbe
+source: wp1044
+reference: 'WP1044 section 3.2, p. 21-27; WP736 sections 3.3 and 6.1 for MCE recursions'
+# Eleven underlying expected variables; gap/trend and duration components are separate z variables.
+expected_variables: [pi_q_star, n_s_star, c_star, i_h_star, q, r_kb, pi_q, y_h, u_gap, i, pi_ea]
+esat_core:
+  estimation: Bayesian
+  sample: 1999Q1-2019Q4
+  parameter_table: 'WP1044 Table 3.2.1, p. 25'
+  equations:
+  - {name: y_gap_esat, reference: 'WP1044 (8), p. 22', python_equation: 'y_gap_esat = esat_lambda_q*y_gap_esat(-1)-esat_sigma_q*(i(-1)-pi_q(-1)-i_bar(-1)+pi_bar(-1))+esat_delta_q*y_gap_ea'}
+  - {name: pi_q, reference: 'WP1044 (9), p. 22', python_equation: 'pi_q = pi_bar+esat_lambda_pi*(pi_q(-1)-pi_bar(-1))+esat_kappa_pi*y_gap_esat(-1)'}
+  # WP1044 (10) uses pi_bar; WP736 (93) instead uses the euro-area anchor pi_bar_ea.
+  - {name: i, reference: 'WP1044 (10), p. 22', python_equation: 'i = i_bar+esat_lambda_i*(i(-1)-i_bar(-1))+(1-esat_lambda_i)*(esat_alpha_i*(pi_ea(-1)-pi_bar(-1))+esat_beta_i*y_gap_ea(-1))'}
+  - {name: y_gap_ea, reference: 'WP1044 (11), p. 22', python_equation: 'y_gap_ea = esat_lambda_q_ea*y_gap_ea(-1)-esat_sigma_q_ea*(i(-1)-pi_ea(-1)-i_bar(-1)+pi_bar_ea(-1))'}
+  - {name: pi_ea, reference: 'WP1044 (12), p. 22', python_equation: 'pi_ea = pi_bar_ea+esat_lambda_pi_ea*(pi_ea(-1)-pi_bar_ea(-1))+esat_kappa_pi_ea*y_gap_ea(-1)'}
+  - {name: i_bar, reference: 'WP1044 (13), p. 22', python_equation: 'i_bar = esat_i_bar+esat_lambda_i_bar*(i_bar(-1)-esat_i_bar)'}
+  - {name: pi_bar, reference: 'WP1044 (14), p. 22', python_equation: 'pi_bar = esat_pi_bar+esat_lambda_pi_bar*(pi_bar(-1)-esat_pi_bar)'}
+  - {name: pi_bar_ea, reference: 'WP1044 (15), p. 22', python_equation: 'pi_bar_ea = esat_pi_bar+esat_lambda_pi_bar_ea*(pi_bar_ea(-1)-esat_pi_bar)'}
+auxiliary_equations:
+- {name: pi_q_star, reference: 'WP1044 (17), p. 30', status: transcribed}
+- {name: pi_w_eff, reference: 'WP1044 (18), p. 30', status: transcribed}
+- {name: u_gap_va, reference: 'WP1044 (19), p. 30', status: transcribed}
+- {name: d_e_bar_aux, reference: 'WP1044 (20), p. 30', status: transcribed}
+- {name: u_gap_wage, reference: 'WP1044 (25), p. 34', status: transcribed}
+- {name: n_s_star_gap, reference: 'WP1044 (31), p. 40', status: transcribed}
+- {name: y_h_gap, reference: 'WP1044 Table A.0.2, p. 124', status: transcribed}
+- {name: d_w_eff, reference: 'WP1044 Table A.0.2, p. 124', status: transcribed}
+- {name: u_gap_cons, reference: 'WP1044 Table A.0.2, p. 124', status: transcribed}
+- {name: r_lh, reference: 'WP1044 (A.1), p. 124', status: transcribed}
+- {name: q_gap_target, reference: 'WP1044 Table 3.5.14, p. 54', status: transcribed}
+- {name: r_kb_gap, reference: 'WP1044 Table 3.5.15, p. 54', status: transcribed}
+- {name: i_h_star_gap, reference: 'WP1044 Table 3.5.8 note, p. 48', status: missing from paper, python_equation: null}
+- {name: i_foreign, reference: 'WP1044 (95), p. 77', status: transcribed}
+- {name: pi_foreign, reference: 'WP1044 (97), p. 77', status: transcribed}
+vbe:
+  policy_function: 'PV = k*Z; WP736 (16)-(17) and (22), p. 27-28'
+  information: t-1 except financial-market term structure and exchange-rate PVs, which use t (WP1044 p. 63/76)
+  present_values:
+  - {name: pv_pi_q_star, target: pi_q_star, reference: 'WP1044 Table 3.3.4', kind: PAC}
+  - {name: pv_u_gap_wage, target: u_gap_wage, reference: 'WP1044 Table 3.4.2', kind: discounted}
+  - {name: pv_d_n_s_bar, target: n_s_star_bar, reference: 'WP1044 (32)', kind: PAC}
+  - {name: pv_d_n_s_gap, target: n_s_star_gap, reference: 'WP1044 Table 3.4.10', kind: PAC}
+  - {name: pv_y_h, target: y_h, reference: 'WP1044 (34)', kind: discounted_growth}
+  - {name: pv_y_h_gap, target: y_h_gap, reference: 'WP1044 Table 3.5.3', kind: discounted}
+  - {name: pv2_y_h_gap, target: pv_y_h_gap, reference: 'WP1044 Table 3.5.3', kind: iterated_discounted}
+  - {name: pv_r_lh, target: r_lh, reference: 'WP1044 Table 3.5.3', kind: discounted}
+  - {name: pv_i_bar, target: i_bar, reference: 'WP1044 Table 3.5.4', kind: discounted}
+  - {name: pv_pi_bar, target: pi_bar, reference: 'WP1044 Table 3.5.4', kind: discounted}
+  - {name: pv_d_i_h_gap, target: i_h_star_gap, reference: 'WP1044 Table 3.5.8', kind: PAC}
+  - {name: pv_d_i_h_bar, target: i_h_bar, reference: 'WP736 section 4.6.3', kind: PAC}
+  - {name: pv_pi_q, target: pi_q, reference: 'WP1044 Table 3.5.12', kind: discounted}
+  - {name: pv_d_q_gap, target: q_gap_target, reference: 'WP1044 Table 3.5.14', kind: PAC}
+  - {name: pv_d_r_kb_gap, target: r_kb_gap, reference: 'WP1044 Table 3.5.15', kind: PAC}
+  - {name: pv_d_q_bar, target: q_bar, reference: 'WP1044 section 3.5.3', kind: PAC}
+  - {name: pv_d_r_kb_bar, target: r_kb_bar, reference: 'WP1044 section 3.5.3', kind: PAC}
+  - {name: pv_i5_raw, target: i, reference: 'WP1044 Table 3.7.3', kind: geometric_raw}
+  - {name: pv_i10_raw, target: i, reference: 'WP1044 Table 3.7.3', kind: geometric_raw}
+  - {name: pvnd_i, target: i, reference: 'WP1044 Table 3.7.19', kind: non_discounted}
+  - {name: pvnd_pi_ea, target: pi_ea, reference: 'WP1044 Table 3.7.19', kind: non_discounted_next}
+  - {name: pvnd_i_foreign, target: i_foreign, reference: 'WP1044 (96)', kind: non_discounted}
+  - {name: pvnd_pi_foreign, target: pi_foreign, reference: 'WP1044 (98)', kind: non_discounted_next}
+# Coefficients below are exact WP736 recursions evaluated with WP1044 PAC estimates.
+# If A(L)=1-sum(alpha_j L^j), a0=A(1), a_k=-sum_(j>k)alpha_j:
+# alpha_1=1-a0+a_1, alpha_j=a_j-a_(j-1), a_m=0.
+# PV=sum_j alpha_j beta^j PV(t+j)+a0 Delta target(t)
+#    +a0 sum_(k<m) [sum_(j>k)alpha_j beta^j] Delta target(t+k).
+# The consumption PAC is a composite replacement, not an expectation-of-expectation under MCE.
+composite_mce:
+- name: pv_d_c_star
+  behavioral_variable: c
+  reference: 'source: wp736; (140) and implementation note p. 117, evaluated with WP1044 T3.5.2'
+  replaces: 'pv2_y_h_gap+cons_a1*(pv_r_lh-(pv_i_bar-pv_pi_bar))'
+  coefficients:
+    mce_cons_t0: 0.29
+    mce_cons_t1: -0.04449325
+    mce_cons_p1: 0.836
+    mce_cons_p2: -0.153425
+  python_equation: 'pv_d_c_star-pv_d_c_star_aerr = mce_cons_t0*(c_star-c_star(-1))+mce_cons_t1*(c_star(1)-c_star)+mce_cons_p1*pv_d_c_star(1)+mce_cons_p2*pv_d_c_star(2)'
+
+# coefficients no equation references (kept for COEFF_NAMES parity):
+coefficients_unused:
+  ces_mu: 1.33  # T3.1.5, mu column
+  pv_binv_q_r: 0.0  # T3.5.14, policy / user-cost gap(-1)
+  pv_binv_r_y: 0.0  # T3.5.15, policy / y_gap(-1)
+  pv_binv_r_pi: 0.0  # T3.5.15, policy / inflation gap(-1)
+  pv_binv_r_q: 0.0  # T3.5.15, policy / VA gap(-1)
+  pv_i10_y: 0.0  # T3.7.3, PV i10 / French output gap
+  pv_i10_pi: 0.0  # T3.7.3, PV i10 / French inflation
+  pv_i10_pibar: 0.0  # T3.7.3, PV i10 / French inflation anchor
+  pv_i5_y: 0.0  # T3.7.3, PV i5 / French output gap
+  pv_i5_pi: 0.0  # T3.7.3, PV i5 / French inflation
+  pv_i5_pibar: 0.0  # T3.7.3, PV i5 / French inflation anchor
+  pvnd_i_y: 0.0  # T3.7.19, PVnd i / French output gap
+  pvnd_i_piq: 0.0  # T3.7.19, PVnd i / French VA inflation gap
+  pvnd_pi_y: 0.0  # T3.7.19, PVnd piEA / French output gap
+  pvnd_pi_piq: 0.0  # T3.7.19, PVnd piEA / French VA inflation gap
+  rho_tvp: 0.83  # source: wp736; eq (128), p. 97 (available for AR-residual trends)

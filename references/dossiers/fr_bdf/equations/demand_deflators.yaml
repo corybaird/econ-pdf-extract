@@ -1,0 +1,144 @@
+# Converted from model_structure.yaml block: Demand deflators.
+# Per-entry sector/source/reference are preserved verbatim.
+# Demand deflators: WP1044 (51)-(55) and the unnumbered business-price short run.
+sector: Demand deflators
+p_c_vat:
+  type: Identity
+  sector: Nominal
+  source: wp1044
+  reference: section 3.6, p. 57
+  equation: |-
+    p_c_vat - p_c_vat_aerr = log(1+tau_c)+p_c
+pi_c:
+  type: Behavioral
+  sector: Nominal
+  source: wp1044
+  reference: eq (51), p. 58
+  equation: |-
+    pi_c - pi_c_aerr = (1-defc_b0-defc_b1-defc_b3)*pi_bar+defc_b0*pi_q_pac(-1)+defc_b1*pi_q_pac+defc_b2*(exp(p_mnrj)/p_trend-exp(p_mnrj(-1))/p_trend(-1))+defc_b3*(p_mo-p_mo(-1))+defc_b4*(p_c(-1)-p_c_star(-1))+defc_b5*d_08q4+defc_b6*d_09q2+defc_b7*d_covid_20q3+defc_b8*d_covid_21q2+defc_b9*d_covid_21q3+defc_b10*d_covid_21q4
+  coefficients:
+    defc_b0: 0.224  # T3.6.2, beta0
+    defc_b1: 0.385  # T3.6.2, beta1
+    defc_b3: 0.061  # T3.6.2, beta3
+    defc_b2: 0.023  # T3.6.2, beta2
+    defc_b4: -0.072  # T3.6.2, beta4
+    defc_b5: -0.003  # T3.6.2, beta5
+    defc_b6: -0.003  # T3.6.2, beta6
+    defc_b7: -0.006  # T3.6.2, beta7
+    defc_b8: -0.005  # T3.6.2, beta8
+    defc_b9: -0.006  # T3.6.2, beta9
+    defc_b10: -0.012  # T3.6.2, beta10
+p_c_star:
+  type: Behavioral
+  sector: Nominal
+  source: wp1044
+  reference: eq (52), p. 58
+  equation: |-
+    p_c_star - p_c_star_aerr = (1-defc_lr_b0)*p_q+defc_lr_b0*p_m+defc_lr_b1*trend+defc_lr_b2
+  coefficients:
+    defc_lr_b0: 0.78010  # T3.6.3, beta0
+    defc_lr_b1: 0.00042  # T3.6.3, beta1
+    defc_lr_b2: -0.03897  # T3.6.3, beta2
+p_c:
+  type: Identity
+  sector: Nominal
+  source: wp1044
+  reference: Table 3.6.1, p. 57
+  equation: |-
+    p_c - p_c_aerr = p_c(-1)+pi_c
+# WP1044 (53) swaps price and inflation in its printed lags; log-price definitions, (54), and WP736 (84) imply level ECM plus inflation inertia.
+pi_ih:
+  type: Behavioral
+  sector: Nominal
+  source: wp1044
+  reference: eq (53)-(54), p. 59; WP736 eq (83)-(84), p. 78-79
+  equation: |-
+    pi_ih - pi_ih_aerr = (1-defih_b0-defih_b1-defih_b2)*pi_bar+defih_b0*pi_q_pac+defih_b1*(p_m-p_m(-1))+defih_b3*(p_ih(-1)-(defih_b4+defih_b5*t08q3+defih_b6*trend(-1)+(1-defih_d0)*p_q(-1)+defih_d0*p_m(-1)))+defih_b2*pi_ih(-1)+defih_b7*d_08q1+defih_b8*d_covid_20q2+defih_b9*d_covid_21q2
+  coefficients:
+    defih_b0: 0.237  # T3.6.5, beta0
+    defih_b1: 0.227  # T3.6.5, beta1
+    defih_b2: 0.176  # T3.6.5, beta2
+    defih_b3: -0.276  # T3.6.5, beta3
+    defih_b4: -0.398  # T3.6.5, beta4
+    defih_b5: 0.003  # T3.6.5, beta5
+    defih_b6: 0.002  # T3.6.5, beta6
+    defih_d0: 0.171  # T3.6.5, d0
+    defih_b7: 0.009  # T3.6.5, beta7
+    defih_b8: -0.008  # T3.6.5, beta8
+    defih_b9: 0.008  # T3.6.5, beta9
+p_ih_star:
+  type: Behavioral
+  sector: Nominal
+  source: wp1044
+  reference: eq (54), p. 59
+  equation: |-
+    p_ih_star - p_ih_star_aerr = defih_b4+(1-defih_d0)*p_q+defih_d0*p_m+defih_b5*t08q3+defih_b6*trend
+  coefficients:
+    defih_b4: -0.398  # T3.6.5, beta4
+    defih_d0: 0.171  # T3.6.5, d0
+    defih_b5: 0.003  # T3.6.5, beta5
+    defih_b6: 0.002  # T3.6.5, beta6
+p_ih:
+  type: Identity
+  sector: Nominal
+  source: wp1044
+  reference: Table 3.6.4, p. 59
+  equation: |-
+    p_ih - p_ih_aerr = p_ih(-1)+pi_ih
+p_ib_star:
+  type: Behavioral
+  sector: Nominal
+  source: wp1044
+  reference: eq (55), p. 61
+  equation: |-
+    p_ib_star - p_ib_star_aerr = (1-defib_d0-defib_d1)*p_mo+defib_d0*p_mnrj+defib_d1*p_q+defib_b4+defib_b7*trend+defib_b8*t15q1(-1)
+  coefficients:
+    defib_d0: 0.0071  # T3.6.7, d0
+    defib_d1: 0.7170  # T3.6.7, d1
+    defib_b4: -0.073  # T3.6.7, beta4
+    defib_b7: 0.0008  # T3.6.7, beta7
+    defib_b8: -0.0007  # T3.6.7, beta8
+# WP1044 p. 61 prints the beta3 target unbracketed; (53)/(55) show the intended full-target ECM.
+pi_ib:
+  type: Behavioral
+  sector: Nominal
+  source: wp1044
+  reference: unnumbered equation after (55), p. 61
+  equation: |-
+    pi_ib - pi_ib_aerr = (1-defib_b0-defib_b1-defib_b2)*pi_bar+defib_b0*pi_m+defib_b1*pi_ib(-1)+defib_b2*pi_q_pac+defib_b3*(p_ib(-1)-((1-defib_d0-defib_d1)*p_mo(-1)+defib_d0*p_mnrj(-1)+defib_d1*p_q(-1)+defib_b4+defib_b7*trend(-1)+defib_b8*t15q1(-1)))+defib_b5*d_covid_20q1+defib_b6*d_covid_20q2+defib_b9*d_covid_20q4
+  coefficients:
+    defib_b0: 0.144  # T3.6.7, beta0
+    defib_b1: 0.301  # T3.6.7, beta1
+    defib_b2: 0.151  # T3.6.7, beta2
+    defib_b3: -0.131  # T3.6.7, beta3
+    defib_d0: 0.0071  # T3.6.7, d0
+    defib_d1: 0.7170  # T3.6.7, d1
+    defib_b4: -0.073  # T3.6.7, beta4
+    defib_b7: 0.0008  # T3.6.7, beta7
+    defib_b8: -0.0007  # T3.6.7, beta8
+    defib_b5: 0.0032  # T3.6.7, beta5
+    defib_b6: 0.0003  # T3.6.7, beta6
+    defib_b9: 0.0038  # T3.6.7, beta9
+p_ib:
+  type: Identity
+  sector: Nominal
+  source: wp1044
+  reference: Table 3.6.6, p. 60
+  equation: |-
+    p_ib - p_ib_aerr = p_ib(-1)+pi_ib
+pi_g:
+  type: Behavioral
+  sector: Nominal
+  source: wp736
+  reference: WP736 eq (92), p. 83
+  equation: |-
+    pi_g - pi_g_aerr = defg_wage*(pi_w(-1)-d_e_bar(-1))+(1-defg_wage)*pi_bar(-1)
+  coefficients:
+    defg_wage: 0.54  # source: wp736; eq (92), p. 83, public-wage share
+p_g:
+  type: Identity
+  sector: Nominal
+  source: wp736
+  reference: WP736 section 4.7.6, p. 83
+  equation: |-
+    p_g - p_g_aerr = p_g(-1)+pi_g
