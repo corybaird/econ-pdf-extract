@@ -55,7 +55,16 @@ econ-pdf targets examples/example_paper.pdf --reports-dir reports/tables
 
 # Offline local evaluation against reference claim YAMLs
 econ-pdf eval --refs-dir /path/to/refs --config references/configs/papers.yaml --output-dir /path/to/eval
+
+# Provenance equation ledger from an extraction JSON (or a PDF, extracted first)
+econ-pdf ledger extracted_paper.json ledger.yaml --target-yaml-path draft/equations/ --source-url https://... --license "CC BY"
+econ-pdf ledger extracted_paper.json ledger.yaml --sample-tag "(3)" --sample-tag "(B.45)"
+
+# Compare a ledger (or extraction JSON) against tags cited in a YAML model directory
+econ-pdf coverage ledger.yaml path/to/model_yaml_root coverage.yaml --exclude-source wp2802 --exclude-path blocks/fiscal
 ```
+
+`econ-pdf` is also runnable as `python -m econ_pdf_extract`.
 
 ### Pluggable OCR Fallback
 
@@ -113,7 +122,7 @@ assert len(spec["equations"]) == 229
 records = equation_records(spec)
 ```
 
-See [`docs/equation_specs.md`](docs/equation_specs.md) for the directory contract and [FR-BDF provenance](references/equation_specs/fr_bdf/SOURCE.yaml).
+See [`docs/equation_specs.md`](docs/equation_specs.md) for the directory contract, the [`ledger`/`coverage`](docs/equation_specs.md#equation-ledger-and-citation-coverage) workflow, and [FR-BDF provenance](references/equation_specs/fr_bdf/SOURCE.yaml).
 
 ## Architecture
 
@@ -127,7 +136,7 @@ See [`docs/equation_specs.md`](docs/equation_specs.md) for the directory contrac
 | `linking/` | `CrossReferenceLinker` | Bidirectional `Claim` <-> `MathObject` <-> `SymbolDef` edges (explicit refs, named metrics, symbols) |
 | `ocr/` | `OcrBackend`, `NullOcrBackend`, `GlmOcrBackend`, `RegionCropper`, `OcrBackendFactory` | Display-bbox cropping (tag-excluded) and stdlib vLLM GLM-OCR client |
 | `targets/` | `StatisticExtractor`, `TargetDrafter` | Clean-sentence statistic extraction and MaRCo@BIS-style draft target YAML |
-| `equation_specs/` | `load_equation_spec`, `load_fr_bdf_spec`, `equation_records` | Reviewed equation specifications with source/citation validation |
+| `equation_specs/` | `load_equation_spec`, `load_fr_bdf_spec`, `equation_records`, `build_ledger`, `compare_coverage`, `sample_ledger` | Reviewed equation specifications with source/citation validation; provenance ledger and YAML citation-coverage checks |
 | `reporting/` | `JsonReportWriter`, `MarkdownReportWriter`, `BatchSummaryWriter` | Full-provenance JSON and human-auditable Markdown reports |
 | `pipeline/` | `ExtractionPipeline`, `BatchPipeline` | Single-PDF and multi-paper orchestration |
 | `eval/` | `ClaimEvaluator` | Offline local benchmark against reference claim YAMLs |

@@ -1,11 +1,18 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 from pathlib import Path
 
 from econ_pdf_extract.core import ConfigLoader, PaperMetadata
+from econ_pdf_extract.equation_specs.ledger import (
+    build_ledger,
+    compare_coverage,
+    sample_ledger,
+    write_yaml,
+)
 from econ_pdf_extract.nlp import SpacyClaimFilter
 from econ_pdf_extract.pipeline import BatchPipeline, ExtractionPipeline
 from econ_pdf_extract.reporting import JsonReportWriter, MarkdownReportWriter
@@ -15,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 
 class Cli:
-    """Command-line interface exposing extract, report, targets, and eval subcommands."""
+    """Command-line interface exposing extract, report, targets, eval, ledger, and coverage subcommands."""
 
     def __init__(self, argv: list[str]):
         self._argv = argv
@@ -32,6 +39,10 @@ class Cli:
             self._targets(args)
         elif args.command == "eval":
             self._eval(args)
+        elif args.command == "ledger":
+            self._ledger(args)
+        elif args.command == "coverage":
+            self._coverage(args)
         else:
             parser.print_help(sys.stderr)
             sys.exit(1)
@@ -174,6 +185,51 @@ class Cli:
             f"role_section={agg['role_section_accuracy']:.3f}\n"
         )
 
+    def _ledger(self, args: argparse.Namespace) -> None:
+        """Build a provenance ledger YAML from an extraction JSON or a PDF."""
+        paper = {
+            "source_url": args.source_url,
+            "pdf_path": str(args.input),
+            "license": args.license,
+            "target_yaml_path": args.target_yaml_path,
+            "extractor": {"name": "econ-pdf-extract"},
+        }
+        if args.input.suffix.lower() == ".json":
+            extraction = json.loads(args.input.read_text(encoding="utf-8"))
+        else:
+            pdf_paper = PaperMetadata(paper_id=args.input.stem, source_path=str(args.input), title=args.input.name)
+            extraction = ExtractionPipeline(
+                pdf_path=args.input,
+                paper=pdf_paper,
+                ocr_backend=args.ocr,
+                ocr_policy=args.ocr_policy,
+            ).run()
+        ledger = build_ledger(extraction, paper)
+        if args.sample_tag:
+            ledger = sample_ledger(ledger, args.sample_tag)
+        write_yaml(ledger, args.output)
+        equations = len(ledger["equations"])
+        candidates = len(ledger["parameter_candidates"])
+        sys.stdout.write(f"Wrote ledger ({equations} equations, {candidates} parameter candidates) -> {args.output}\n")
+
+    def _coverage(self, args: argparse.Namespace) -> None:
+        """Compare a ledger or extraction JSON against equation tags cited in a YAML directory."""
+        import yaml
+
+        if args.input.suffix.lower() in (".yaml", ".yml"):
+            ledger = yaml.safe_load(args.input.read_text(encoding="utf-8"))
+        else:
+            extraction = json.loads(args.input.read_text(encoding="utf-8"))
+            ledger = build_ledger(extraction)
+        report = compare_coverage(ledger, args.yaml_root, exclude_sources=tuple(args.exclude_source), exclude_paths=tuple(args.exclude_path))
+        write_yaml(report, args.output)
+        summary = report["summary"]
+        sys.stdout.write(
+            f"Coverage: {summary['yaml_equations']} YAML equations, "
+            f"{summary['matched_tag_instances']}/{summary['cited_tag_instances']} cited tags matched, "
+            f"missing {summary['unique_missing_tags']} -> {args.output}\n"
+        )
+
     @staticmethod
     def _parser() -> argparse.ArgumentParser:
         parser = argparse.ArgumentParser(prog="econ-pdf", description="Extract claims, math/logic, symbols, and statistics from economics paper PDFs")
@@ -221,6 +277,23 @@ class Cli:
         eval_parser.add_argument("--config", type=Path, default=None, help="Local papers.yaml path")
         eval_parser.add_argument("--output-dir", type=Path, default=None, help="Directory for timestamped eval reports")
         eval_parser.add_argument("--paper", default="all", help="Paper id to evaluate (default: all)")
+
+        ledger_parser = subparsers.add_parser("ledger", help="Build a provenance equation ledger from an extraction JSON or PDF")
+        ledger_parser.add_argument("input", type=Path, help="Extraction JSON (.json) or PDF (.pdf)")
+        ledger_parser.add_argument("output", type=Path, help="Output ledger YAML path")
+        ledger_parser.add_argument("--sample-tag", action="append", default=[], help="Emit a sample limited to these evidence tags (repeatable)")
+        ledger_parser.add_argument("--target-yaml-path", default=None, help="Draft YAML path recorded on each record")
+        ledger_parser.add_argument("--source-url", default=None, help="Paper source URL")
+        ledger_parser.add_argument("--license", default=None, help="Paper license")
+        ledger_parser.add_argument("--ocr", default="none", help="OCR backend: none (default) or glm_ocr")
+        ledger_parser.add_argument("--ocr-policy", default="fallback", choices=["none", "fallback", "all_displays"], help="Targeted OCR policy")
+
+        coverage_parser = subparsers.add_parser("coverage", help="Compare a ledger or extraction JSON against tags cited in YAML")
+        coverage_parser.add_argument("input", type=Path, help="Ledger YAML (.yaml/.yml) or extraction JSON (.json)")
+        coverage_parser.add_argument("yaml_root", type=Path, help="Directory of reviewed model YAML files")
+        coverage_parser.add_argument("output", type=Path, help="Output coverage report YAML path")
+        coverage_parser.add_argument("--exclude-source", action="append", default=[], help="Skip records with this inherited source (repeatable)")
+        coverage_parser.add_argument("--exclude-path", action="append", default=[], help="Skip YAML files under this path prefix (repeatable)")
 
         return parser
 
