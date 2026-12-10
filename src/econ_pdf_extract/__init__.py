@@ -35,9 +35,13 @@ from econ_pdf_extract.core import (
     SymbolDef,
 )
 from econ_pdf_extract.equation_specs import (
+    build_ledger,
+    compare_coverage,
     equation_records,
     load_equation_spec,
     load_fr_bdf_spec,
+    sample_ledger,
+    without_timestamps,
 )
 from econ_pdf_extract.layout import (
     LayoutCleaner,
@@ -135,7 +139,11 @@ __all__ = [
     "SymbolDef",
     "SymbolDefinitionExtractor",
     "TargetDrafter",
+    "build_ledger",
+    "compare_coverage",
     "equation_records",
     "load_equation_spec",
     "load_fr_bdf_spec",
+    "sample_ledger",
+    "without_timestamps",
 ]
