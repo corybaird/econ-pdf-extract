@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Add reviewed equation-specification loading with the FR-BDF WP1044 spec, source provenance, and packaged access
+
 ## [0.1.0] - 2026-11-24
 
 Initial public release (beta)

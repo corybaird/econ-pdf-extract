@@ -1,0 +1,199 @@
+# Converted from model_structure.yaml block: Household income and public finance ledgers.
+# Per-entry sector/source/reference are preserved verbatim.
+# Household income and public finance ledgers, reconstructed from WP736 section 4.10
+sector: Household income and public finance ledgers
+# principles (p. 98-100) and WP1045 section 2.3 shock definitions. No rate/ratio value is
+# printed in either source; baseline values are synthetic normalisations.
+y:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 sections 2.6 and 4.10, p. 12/98
+  equation: |-
+    y - y_aerr = log(exp(c)+exp(i_h)+exp(i_b)+exp(c_g)+exp(i_g)+exp(x)-exp(m))
+y_nom:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 98
+  equation: |-
+    y_nom - y_nom_aerr = exp(p_q+y)
+y_n_nom:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 Table 4.8.1, p. 86 and section 4.9, p. 96; WP1044 Table 3.7.14, p. 72; long-run output times its exogenous trend price
+  equation: |-
+    y_n_nom - y_n_nom_aerr = exp(p_trend+y_n)
+# Household gross disposable income: wages + transfers + property income net of direct
+# taxes and employees social contributions (WP736 section 4.10 sector accounts).
+w_h:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP1044 T3.5.1 WH,t total wages received by households; market plus public wage bills
+  equation: |-
+    w_h - w_h_aerr = exp(w_total+n)+exp(w_g+n_g)
+tg_h:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP1044 T3.5.1 TGH,t government transfers to households; unemployment benefits plus other social transfers
+  equation: |-
+    tg_h - tg_h_aerr = gov_unemployment+gov_social_other
+gov_direct_h:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP1045 section 2.3.6, p. 29; household direct tax (~80 percent of direct taxes)
+  equation: |-
+    gov_direct_h - gov_direct_h_aerr = tau_dh*(w_h+yf_h)
+gov_sc_e:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP1045 section 2.3.8, p. 33; employees social contributions
+  equation: |-
+    gov_sc_e - gov_sc_e_aerr = tau_sc_e*w_h
+y_h_nom:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP736 section 4.10, p. 98; household gross disposable income
+  equation: |-
+    y_h_nom - y_h_nom_aerr = w_h-gov_sc_e+tg_h+yf_h-gov_direct_h
+y_h:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 98
+  equation: |-
+    y_h - y_h_aerr = log(y_h_nom)-p_c_vat
+# Government revenue by tax base (WP736 section 4.10: exogenous effective rate times endogenous base).
+gov_direct_f:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP1045 section 2.3.6, p. 29; firm direct tax (~20 percent of direct taxes) on the non-wage residual
+  equation: |-
+    gov_direct_f - gov_direct_f_aerr = tau_df*(y_nom-w_h)
+gov_vat:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP1045 section 2.3.7, p. 31; VAT on nominal household consumption and investment
+  equation: |-
+    gov_vat - gov_vat_aerr = tau_c*(exp(p_c+c)+exp(p_ih+i_h))
+gov_sc_r:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP1045 section 2.3.9, p. 35; employers social contributions
+  equation: |-
+    gov_sc_r - gov_sc_r_aerr = tau_sc_r*w_h
+gov_receipts:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99; receipts are the sum of tax-base revenues
+  equation: |-
+    gov_receipts - gov_receipts_aerr = gov_direct_h+gov_direct_f+gov_vat+gov_sc_e+gov_sc_r
+gov_unemployment:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99
+  equation: |-
+    gov_unemployment - gov_unemployment_aerr = gov_replacement*u*exp(w_total)
+gov_intermediate:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99
+  equation: |-
+    gov_intermediate - gov_intermediate_aerr = gov_intermediate_ratio*y_n_nom
+gov_social_kind:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99
+  equation: |-
+    gov_social_kind - gov_social_kind_aerr = gov_social_kind_ratio*y_n_nom
+gov_compensation:
+  type: Identity
+  sector: PublicFinance
+  source: reconstructed
+  reference: WP736 section 4.10, p. 99; public wage bill from exogenous public employment and wage
+  equation: |-
+    gov_compensation - gov_compensation_aerr = exp(w_g+n_g)
+gov_va:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99; compensation + operating surplus + other production taxes
+  equation: |-
+    gov_va - gov_va_aerr = gov_compensation+gov_surplus_ratio*y_n_nom+gov_other_prod_tax
+gov_sales:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99; exogenous sales ratio
+  equation: |-
+    gov_sales - gov_sales_aerr = gov_sales_ratio*y_n_nom
+c_g:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99; final consumption = VA + intermediate + social in kind - sales
+  equation: |-
+    c_g - c_g_aerr = log(gov_va+gov_intermediate+gov_social_kind-gov_sales)-p_g
+i_g:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99
+  equation: |-
+    i_g - i_g_aerr = log(gov_i_ratio)+y_n
+gov_social_other:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP1044 (88), p. 74; social transfers excluding unemployment and in-kind
+  equation: |-
+    gov_social_other - gov_social_other_aerr = tau_tg*y_n_nom
+gov_expenditures:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99
+  equation: |-
+    gov_expenditures - gov_expenditures_aerr = exp(p_g+c_g)+exp(p_ib+i_g)+gov_unemployment+gov_social_other+yigp
+bg:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 99
+  equation: |-
+    bg - bg_aerr = gov_receipts-gov_expenditures
+gov_debt:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 eq (120), p. 94; public debt is negative government net financial wealth
+  equation: |-
+    gov_debt - gov_debt_aerr = -wg
+current_account:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 section 4.10, p. 98
+  equation: |-
+    current_account - current_account_aerr = exp(p_x+x)-exp(p_m+m)
+# moved from the exogenous-inputs block of model_structure.yaml
+p_gdp_mp:
+  type: Identity
+  sector: PublicFinance
+  source: wp736
+  reference: WP736 eq (78), p. 75 and WP1045 section 2.3.7, p. 31; GDP deflator at market prices includes VAT
+  equation: |-
+    p_gdp_mp - p_gdp_mp_aerr = log(y_nom+gov_vat)-y

@@ -34,6 +34,11 @@ from econ_pdf_extract.core import (
     Statistic,
     SymbolDef,
 )
+from econ_pdf_extract.equation_specs import (
+    equation_records,
+    load_equation_spec,
+    load_fr_bdf_spec,
+)
 from econ_pdf_extract.layout import (
     LayoutCleaner,
     PdfReader,
@@ -130,4 +135,7 @@ __all__ = [
     "SymbolDef",
     "SymbolDefinitionExtractor",
     "TargetDrafter",
+    "equation_records",
+    "load_equation_spec",
+    "load_fr_bdf_spec",
 ]

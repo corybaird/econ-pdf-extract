@@ -1,0 +1,92 @@
+# Converted from model_structure.yaml block: VA price and auxiliary expectations.
+# Per-entry sector/source/reference are preserved verbatim.
+# VA price and auxiliary expectations: WP1044 (16)-(20), p. 29-30.
+sector: VA price and auxiliary expectations
+pi_q_pac:
+  type: Behavioral
+  sector: Nominal
+  source: wp1044
+  reference: eq (16), p. 29
+  equation: |-
+    pi_q_pac - pi_q_pac_aerr = pv_pi_q_star + va_b0*(p_q_star(-1)-p_q(-1)) + va_b1*pi_q_pac(-1) + va_b2*y_gap + (1-va_b1-va_omega)*pi_q_star_bar(-1) + va_b3*d_03q2 + va_b4*d_10q4 + va_b5*d_covid_20q1 + va_b6*d_covid_20q2 + va_b7*d_covid_20q3 + va_b8*d_covid_21q1 + va_b9*d_06q3 + va_b10*d_08q1
+  coefficients:
+    va_b0: 0.05  # T3.3.3, beta0
+    va_b1: 0.20  # T3.3.3, beta1
+    va_b2: 0.09  # T3.3.3, beta2
+    va_omega: 0.62  # T3.3.3, omega; calibrated
+    va_b3: 0.01  # T3.3.3, beta3
+    va_b4: -0.01  # T3.3.3, beta4
+    va_b5: 0.01  # T3.3.3, beta5
+    va_b6: 0.03  # T3.3.3, beta6
+    va_b7: -0.01  # T3.3.3, beta7
+    va_b8: -0.01  # T3.3.3, beta8
+    va_b9: 0.01  # T3.3.3, beta9
+    va_b10: 0.01  # T3.3.3, beta10
+pi_q_star:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (17), p. 30
+  equation: |-
+    pi_q_star - pi_q_star_aerr = va_aux_target_w*pi_w_eff + (1-va_aux_target_w)*pi_q_star_bar
+  coefficients:
+    va_aux_target_w: 0.71  # T3.3.4, eq (17) / efficient wage
+pi_w_eff:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (18), p. 30
+  equation: |-
+    pi_w_eff - pi_w_eff_aerr = pi_q_star_bar + va_aux_wage_rho*(pi_w_eff(-1)-pi_q_star_bar(-1)) + va_aux_wage_u*u_gap_va
+  coefficients:
+    va_aux_wage_rho: 0.12  # T3.3.4, eq (18) / lagged efficient wage
+    va_aux_wage_u: -0.04  # T3.3.4, eq (18) / unemployment gap
+u_gap_va:
+  type: Behavioral
+  sector: Expectations
+  source: wp1044
+  reference: eq (19), p. 30
+  equation: |-
+    u_gap_va - u_gap_va_aerr = va_aux_okun_y*(y_gap_esat-va_aux_okun_rho*y_gap_esat(-1)) + va_aux_okun_rho*u_gap_va(-1)
+  coefficients:
+    va_aux_okun_y: -0.18  # T3.3.4, eq (19) / current output gap
+    va_aux_okun_rho: 0.96  # T3.3.4, eq (19) / lagged unemployment gap
+d_e_bar_aux:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: eq (20), p. 30
+  equation: |-
+    d_e_bar_aux - d_e_bar_aux_aerr = d_e_bar_aux(-1)
+pv_pi_q_star:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.3.4, p. 30
+  equation: |-
+    pv_pi_q_star - pv_pi_q_star_aerr = pv_va_y*y_gap_esat(-1) + pv_va_i*(i(-1)-i_bar(-1)) + pv_va_pi*(pi_q(-1)-pi_bar(-1)) + pv_va_yea*y_gap_ea(-1) + pv_va_piea*(pi_ea(-1)-pi_bar_ea(-1)) + pv_va_u*u_gap_va(-1) + pv_va_w*pi_w_eff(-1) + pv_va_anchor*pi_q_star_bar(-1)
+  coefficients:
+    pv_va_y: -0.0021  # T3.3.4, PV pi_q_star / y_gap(-1)
+    pv_va_i: -0.0035  # T3.3.4, PV pi_q_star / interest gap
+    pv_va_pi: 0.0003  # T3.3.4, PV pi_q_star / inflation gap
+    pv_va_yea: 0.00065  # T3.3.4, PV pi_q_star / EA output gap
+    pv_va_piea: 0.00012  # T3.3.4, PV pi_q_star / EA inflation gap
+    pv_va_u: -0.014  # T3.3.4, PV pi_q_star / unemployment gap
+    pv_va_w: 0.005  # T3.3.4, PV pi_q_star / efficient wage
+    pv_va_anchor: 0.62  # T3.3.4, PV pi_q_star / target anchor
+  mce:
+    group: mcwp
+    equation: |-
+      pv_pi_q_star-pv_pi_q_star_aerr = mce_va_t0*(p_q_star-p_q_star(-1))+mce_va_t1*(p_q_star(1)-p_q_star)+mce_va_p1*pv_pi_q_star(1)+mce_va_p2*pv_pi_q_star(2)
+    coefficients:
+      mce_va_t0: 0.05  # source: reconstructed; WP736 (19) with WP1044 T3.3.3 beta0
+      mce_va_t1: -0.009604  # source: reconstructed; WP736 (19), a0*alpha2*beta^2
+      mce_va_p1: 1.127  # source: reconstructed; WP736 (19), alpha1*beta
+      mce_va_p2: -0.19208  # source: reconstructed; WP736 (19), alpha2*beta^2
+p_q:
+  type: Identity
+  sector: Nominal
+  source: wp1044
+  reference: Table 3.3.1, p. 28
+  equation: |-
+    p_q - p_q_aerr = p_q(-1)+pi_q_pac

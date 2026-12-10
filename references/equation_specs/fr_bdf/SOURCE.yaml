@@ -1,0 +1,30 @@
+id: fr_bdf_wp1044
+title: FR-BDF reviewed equation specification
+status: reviewed_specification
+snapshot_date: 2026-12-10
+source:
+  repository: turbo-frbus
+  commit: 61c919e
+  path: references/configs/models/semi_structural/institutional/fr_bdf/equations
+papers:
+  wp1044:
+    citation: Aldama et al., An Update of the FR-BDF Model, Banque de France Working Paper 1044, version 2, May 2026
+  wp736:
+    citation: Banque de France Working Paper 736, historical FR-BDF equations and model-consistent expectation recursions
+  wp1045:
+    citation: Aldama et al., An Update of FR-BDF Basic Model Elasticities and the FR-BMEs Model, Banque de France Working Paper 1045, May 2026
+contents:
+  equation_count: 229
+  coefficient_count: 501
+  mce_coefficient_count: 27
+  sectors: 13
+  includes:
+    - order.yaml
+    - exogenous.yaml
+    - meta.yaml
+notes:
+  - Hand-transcribed and reviewed against printed papers; no official Banque de France code or data exists
+  - Solver and compiled residuals intentionally remain in turbo-frbus
+  - Baseline in turbo-frbus is synthetic, not a production forecast
+  - Dynare export parity and printed WP1045 Table 4 checks live in turbo-frbus
+  - Medium-run prices and unemployment differ materially from printed tables; see turbo-frbus validation before economic use

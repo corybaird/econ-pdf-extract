@@ -1,0 +1,161 @@
+# Converted from model_structure.yaml block: Exchange rates.
+# Per-entry sector/source/reference are preserved verbatim.
+# Exchange rates: WP1044 (94)-(103), p. 77-78.
+sector: Exchange rates
+xi_usd:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (94), p. 77
+  equation: |-
+    xi_usd - xi_usd_aerr = (1-uip_usd_rho)*uip_usd_phi+uip_usd_rho*(xi_usd(-1)+p_ea(-1)-p_foreign(-1))-p_ea+p_foreign+(pvnd_i-pvnd_i_foreign-pvnd_pi_ea+pvnd_pi_foreign)-uip_usd_rho*(pvnd_i(-1)-pvnd_i_foreign(-1)-pvnd_pi_ea(-1)+pvnd_pi_foreign(-1))
+  coefficients:
+    uip_usd_rho: 0.95  # T3.7.18, USD rho
+    uip_usd_phi: 0.07  # T3.7.18, USD phi
+xi_ea:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (94), p. 77
+  equation: |-
+    xi_ea - xi_ea_aerr = (1-uip_ea_rho)*uip_ea_phi+uip_ea_rho*(xi_ea(-1)+p_ea(-1)-p_foreign(-1))-p_ea+p_foreign+(pvnd_i-pvnd_i_foreign-pvnd_pi_ea+pvnd_pi_foreign)-uip_ea_rho*(pvnd_i(-1)-pvnd_i_foreign(-1)-pvnd_pi_ea(-1)+pvnd_pi_foreign(-1))
+  coefficients:
+    uip_ea_rho: 0.96  # T3.7.18, EA rho
+    uip_ea_phi: 0.02  # T3.7.18, EA phi
+i_foreign:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (95), p. 77
+  equation: |-
+    i_foreign - i_foreign_aerr = foreign_i_rho*i_foreign(-1)+(1-foreign_i_rho)*foreign_i_bar
+  coefficients:
+    foreign_i_rho: 0.98  # T3.7.18, foreign-rate rho
+pvnd_i_foreign:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: eq (96), p. 77
+  equation: |-
+    pvnd_i_foreign - pvnd_i_foreign_aerr = foreign_i_rho/(1-foreign_i_rho)*(i_foreign(-1)-foreign_i_bar)
+  coefficients:
+    foreign_i_rho: 0.98  # T3.7.18, foreign-rate rho
+  mce:
+    group: mcap
+    equation: |-
+      pvnd_i_foreign-pvnd_i_foreign_aerr = i_foreign-foreign_i_bar+pvnd_i_foreign(1)
+pi_foreign:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (97), p. 77
+  equation: |-
+    pi_foreign - pi_foreign_aerr = foreign_pi_rho*pi_foreign(-1)+(1-foreign_pi_rho)*foreign_pi_bar
+  coefficients:
+    foreign_pi_rho: 0.64  # T3.7.18, foreign-inflation rho
+pvnd_pi_foreign:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: eq (98), p. 77
+  equation: |-
+    pvnd_pi_foreign - pvnd_pi_foreign_aerr = foreign_pi_rho/(1-foreign_pi_rho)*(pi_foreign(-1)-foreign_pi_bar)
+  coefficients:
+    foreign_pi_rho: 0.64  # T3.7.18, foreign-inflation rho
+  mce:
+    group: mcap
+    equation: |-
+      pvnd_pi_foreign-pvnd_pi_foreign_aerr = pi_foreign(1)-foreign_pi_bar+pvnd_pi_foreign(1)
+pvnd_i:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.7.19, p. 78
+  equation: |-
+    pvnd_i - pvnd_i_aerr = pvnd_i_i*(i-i_bar)+pvnd_i_ibar*(i_bar-esat_i_bar)+pvnd_i_yea*y_gap_ea+pvnd_i_piea*(pi_ea-esat_pi_bar)+pvnd_i_pibarea*(pi_bar_ea-esat_pi_bar)
+  coefficients:
+    pvnd_i_i: 1.97  # T3.7.19, PVnd i / short-rate gap
+    pvnd_i_ibar: 31.3  # T3.7.19, PVnd i / anchor gap
+    esat_i_bar: 0.0077  # T3.2.1, ibar
+    pvnd_i_yea: 1.4  # T3.7.19, PVnd i / EA output gap
+    pvnd_i_piea: 1.48  # T3.7.19, PVnd i / EA inflation gap
+    esat_pi_bar: 0.0050  # T3.2.1, pibar
+    pvnd_i_pibarea: -1.48  # T3.7.19, PVnd i / EA anchor gap
+  mce:
+    group: mcap
+    equation: |-
+      pvnd_i-pvnd_i_aerr = i-esat_i_bar+pvnd_i(1)
+pvnd_pi_ea:
+  type: Identity
+  sector: Expectations
+  source: wp1044
+  reference: Table 3.7.19, p. 78
+  equation: |-
+    pvnd_pi_ea - pvnd_pi_ea_aerr = pvnd_pi_i*(i-i_bar)+pvnd_pi_ibar*(i_bar-esat_i_bar)+pvnd_pi_yea*y_gap_ea+pvnd_pi_piea*(pi_ea-esat_pi_bar)+pvnd_pi_pibarea*(pi_bar_ea-esat_pi_bar)
+  coefficients:
+    pvnd_pi_i: -2.91  # T3.7.19, PVnd piEA / short-rate gap
+    pvnd_pi_ibar: 2.91  # T3.7.19, PVnd piEA / anchor gap
+    esat_i_bar: 0.0077  # T3.2.1, ibar
+    pvnd_pi_yea: 0.5  # T3.7.19, PVnd piEA / EA output gap
+    pvnd_pi_piea: 0.45  # T3.7.19, PVnd piEA / EA inflation gap
+    esat_pi_bar: 0.0050  # T3.2.1, pibar
+    pvnd_pi_pibarea: 2.8  # T3.7.19, PVnd piEA / EA anchor gap
+  mce:
+    group: mcap
+    equation: |-
+      pvnd_pi_ea-pvnd_pi_ea_aerr = pi_ea(1)-pi_bar_ea(1)+pvnd_pi_ea(1)
+xi_ea_level:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (91)/(99)-(102); exp of log effective exchange rate
+  equation: |-
+    xi_ea_level - xi_ea_level_aerr = exp(xi_ea)
+xi_usd_level:
+  type: Identity
+  sector: Financial
+  source: wp1044
+  reference: eq (91)/(103); exp of log dollar/euro exchange rate
+  equation: |-
+    xi_usd_level - xi_usd_level_aerr = exp(xi_usd)
+xi_fr_x:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (99), p. 78
+  equation: |-
+    xi_fr_x - xi_fr_x_aerr = frx_phi+frx_gamma*(100/xi_ea_level)
+  coefficients:
+    frx_phi: 0.048  # T3.7.18, export exchange-rate phi
+    frx_gamma: 0.59  # T3.7.18, export exchange-rate gamma
+xi_fr_m:
+  type: Behavioral
+  sector: Financial
+  source: wp1044
+  reference: eq (100), p. 78
+  equation: |-
+    xi_fr_m - xi_fr_m_aerr = frm_phi+frm_gamma*(100/xi_ea_level)
+  coefficients:
+    frm_phi: 0.057  # T3.7.18, import exchange-rate phi
+    frm_gamma: 0.46  # T3.7.18, import exchange-rate gamma
+pcx:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: eq (101), p. 78
+  equation: |-
+    pcx - pcx_aerr = pcx_f/xi_ea_level
+pcm:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: eq (102), p. 78
+  equation: |-
+    pcm - pcm_aerr = pcm_f/xi_ea_level
+p_oil:
+  type: Identity
+  sector: Trade
+  source: wp1044
+  reference: eq (103), p. 78; T3.8.8 log convention and WP736 eq (90)-(91)
+  equation: |-
+    p_oil - p_oil_aerr = p_oil_usd-xi_usd
