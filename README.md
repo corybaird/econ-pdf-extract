@@ -101,6 +101,20 @@ Short guides describing the code in this repo (bullets and code blocks, no fluff
 
 Also see [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb) for an end-to-end Python API demo on the committed sample PDFs.
 
+## Reviewed equation specifications
+
+The package also ships reviewed equation specifications for comparison with extracted paper equations:
+
+```python
+from econ_pdf_extract import equation_records, load_fr_bdf_spec
+
+spec = load_fr_bdf_spec()
+assert len(spec["equations"]) == 229
+records = equation_records(spec)
+```
+
+See [`docs/equation_specs.md`](docs/equation_specs.md) for the directory contract and [FR-BDF provenance](references/equation_specs/fr_bdf/SOURCE.yaml).
+
 ## Architecture
 
 | Subpackage | Key Classes | Responsibility |
