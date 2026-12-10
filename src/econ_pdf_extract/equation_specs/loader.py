@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from econ_pdf_extract.core.paths import DOSSIERS_DIR
+from econ_pdf_extract.core.paths import EQUATION_SPECS_DIR
 
 SPECIAL_FILES = {"order.yaml", "exogenous.yaml", "meta.yaml"}
 REQUIRED_EQUATION_FIELDS = {"type", "sector", "source", "reference", "equation"}
@@ -12,14 +12,14 @@ REQUIRED_EQUATION_FIELDS = {"type", "sector", "source", "reference", "equation"}
 
 def _read_yaml(path):
     if not path.is_file():
-        raise FileNotFoundError(f"Missing equation dossier file: {path}")
+        raise FileNotFoundError(f"Missing equation specification file: {path}")
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise TypeError(f"Expected a mapping in {path}")
     return data
 
 
-def load_equation_dossier(directory):
+def load_equation_spec(directory):
     """Load and validate a directory of reviewed equation YAML files."""
     directory = Path(directory)
     equations_dir = directory / "equations"
@@ -62,23 +62,23 @@ def load_equation_dossier(directory):
     }
 
 
-def load_fr_bdf_dossier():
+def load_fr_bdf_spec():
     """Load the packaged FR-BDF WP1044 reviewed equation specification."""
-    return load_equation_dossier(DOSSIERS_DIR / "fr_bdf")
+    return load_equation_spec(EQUATION_SPECS_DIR / "fr_bdf")
 
 
-def equation_records(dossier):
+def equation_records(spec):
     """Return endogenous equations in model order with citation and file provenance."""
     return [
         {
             "name": name,
-            "type": dossier["equations"][name]["type"],
-            "sector": dossier["equations"][name]["sector"],
-            "source": dossier["equations"][name]["source"],
-            "reference": dossier["equations"][name]["reference"],
-            "equation": dossier["equations"][name]["equation"],
-            "spec_file": dossier["equations"][name]["spec_file"],
+            "type": spec["equations"][name]["type"],
+            "sector": spec["equations"][name]["sector"],
+            "source": spec["equations"][name]["source"],
+            "reference": spec["equations"][name]["reference"],
+            "equation": spec["equations"][name]["equation"],
+            "spec_file": spec["equations"][name]["spec_file"],
         }
-        for name in dossier["order"]
-        if name in dossier["equations"]
+        for name in spec["order"]
+        if name in spec["equations"]
     ]

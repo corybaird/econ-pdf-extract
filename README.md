@@ -92,7 +92,7 @@ Short guides describing the code in this repo (bullets and code blocks, no fluff
 - [`docs/claims.md`](docs/claims.md) — claim types, cue patterns, attribution, section-role filtering, dedup, refiner hook
 - [`docs/nlp.md`](docs/nlp.md) — optional `[nlp]` spaCy extra, `SpacyClaimFilter`, causal triples, `sm`/`lg`/`trf` trade-offs
 - [`docs/math.md`](docs/math.md) — display equations, `needs_ocr` scoring, logic kinds, symbol definitions, linking
-- [`docs/dossiers.md`](docs/dossiers.md) — reviewed equation specifications, including the FR-BDF WP1044 dossier
+- [`docs/equation_specs.md`](docs/equation_specs.md) — reviewed equation specifications, including the FR-BDF WP1044 spec
 - [`docs/ocr.md`](docs/ocr.md) — OCR backends, `VLLM_BASE_URL`, policies, how to add a backend
 - [`docs/evaluation.md`](docs/evaluation.md) — offline eval against local reference claim YAMLs
 - [`docs/benchmark.md`](docs/benchmark.md) — public benchmark (4 working papers, 40 AI-labeled claims, 3 papers held out): download PDFs, run `econ-pdf eval`, current results
@@ -113,7 +113,7 @@ Also see [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb) for an end-t
 | `linking/` | `CrossReferenceLinker` | Bidirectional `Claim` <-> `MathObject` <-> `SymbolDef` edges (explicit refs, named metrics, symbols) |
 | `ocr/` | `OcrBackend`, `NullOcrBackend`, `GlmOcrBackend`, `RegionCropper`, `OcrBackendFactory` | Display-bbox cropping (tag-excluded) and stdlib vLLM GLM-OCR client |
 | `targets/` | `StatisticExtractor`, `TargetDrafter` | Clean-sentence statistic extraction and MaRCo@BIS-style draft target YAML |
-| `dossiers/` | `load_equation_dossier`, `load_fr_bdf_dossier`, `equation_records` | Reviewed equation specifications with source/citation validation |
+| `equation_specs/` | `load_equation_spec`, `load_fr_bdf_spec`, `equation_records` | Reviewed equation specifications with source/citation validation |
 | `reporting/` | `JsonReportWriter`, `MarkdownReportWriter`, `BatchSummaryWriter` | Full-provenance JSON and human-auditable Markdown reports |
 | `pipeline/` | `ExtractionPipeline`, `BatchPipeline` | Single-PDF and multi-paper orchestration |
 | `eval/` | `ClaimEvaluator` | Offline local benchmark against reference claim YAMLs |

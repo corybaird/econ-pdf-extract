@@ -15,7 +15,7 @@ def test_wheel_ships_exactly_the_tracked_references():
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     included = pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]
     proc = subprocess.run(["git", "ls-files", "references/configs", "references/dictionaries"], cwd=ROOT, check=True, capture_output=True, text=True)
-    assert set(included) == set(proc.stdout.split()) | {"references/dossiers"}
+    assert set(included) == set(proc.stdout.split()) | {"references/equation_specs"}
     assert "references/configs/papers.yaml" not in included
     assert all(dest == f"econ_pdf_extract/_{src}" for src, dest in included.items())
 

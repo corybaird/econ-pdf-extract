@@ -13,7 +13,7 @@ PROJECT_ROOT = _CHECKOUT_ROOT if _IS_CHECKOUT else Path.cwd()
 REFERENCES_DIR = _CHECKOUT_ROOT / "references" if _IS_CHECKOUT else Path(__file__).resolve().parents[1] / "_references"
 CONFIGS_DIR = REFERENCES_DIR / "configs"
 DICTIONARIES_DIR = REFERENCES_DIR / "dictionaries"
-DOSSIERS_DIR = REFERENCES_DIR / "dossiers"
+EQUATION_SPECS_DIR = REFERENCES_DIR / "equation_specs"
 
 
 @cache

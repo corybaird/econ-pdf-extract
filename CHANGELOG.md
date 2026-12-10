@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Add reviewed equation-dossier loading with the FR-BDF WP1044 specification, source provenance, and packaged access
+- Add reviewed equation-specification loading with the FR-BDF WP1044 spec, source provenance, and packaged access
 
 ## [0.1.0] - 2026-11-24
 
