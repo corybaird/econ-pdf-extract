@@ -30,12 +30,13 @@ One line per module, all under `src/econ_pdf_extract/`:
 | `targets/statistics.py` | `StatisticExtractor` — clean-sentence statistic extraction (coefficients, R-squared, p-values, ...) |
 | `targets/drafter.py` | `TargetDrafter` — MaRCo@BIS-style draft target YAML linking claims and statistics |
 | `equation_specs/loader.py` | Reviewed equation-specification loading, validation, and model-order citation records |
+| `equation_specs/ledger.py` | `build_ledger`, `sample_ledger`, `compare_coverage` — provenance-first equation ledger and YAML citation-coverage checks |
 | `reporting/json_writer.py` | `JsonReportWriter` — full-provenance JSON with literature/duplicate filters |
 | `reporting/markdown.py` | `MarkdownReportWriter`, `BatchSummaryWriter` — auditable Markdown tables |
 | `pipeline/runner.py` | `ExtractionPipeline` — single-PDF end-to-end orchestration |
 | `pipeline/batch.py` | `BatchPipeline` — multi-paper registry runner from `papers.yaml` |
 | `eval/evaluator.py` | `ClaimEvaluator` — offline benchmark against local reference claim YAMLs |
-| `cli.py` | `Cli` — `extract`, `report`, `targets`, `eval` subcommands (`econ-pdf` entry point) |
+| `cli.py` | `Cli` — `extract`, `report`, `targets`, `eval`, `ledger`, `coverage` subcommands (`econ-pdf` entry point) |
 
 ## Data flow
 
